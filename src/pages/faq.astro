@@ -7,6 +7,34 @@ import { links } from '../data/site';
 const title = 'Perguntas Frequentes — iGreen Energy';
 const description = 'Todas as dúvidas sobre energia solar por assinatura, economia na conta de luz, cadastro e o programa de licenciados iGreen.';
 
+// FAQPage schema using the actual page content
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "O que é a Conexão Green?", "acceptedAnswer": { "@type": "Answer", "text": "É um modelo inteligente de energia solar por assinatura. Você consome energia limpa gerada em fazendas solares parceiras e injetada diretamente na rede da sua distribuidora local, garantindo economia na sua fatura sem instalar nada no seu imóvel." } },
+    { "@type": "Question", "name": "Preciso instalar placas solares ou fazer obras?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Você não gasta com equipamentos, reformas ou alteração na fiação da sua casa ou empresa." } },
+    { "@type": "Question", "name": "Quanto eu consigo economizar na conta de luz?", "acceptedAnswer": { "@type": "Answer", "text": "A economia garantida é de 10% a 20% de desconto direto na sua fatura mensal de energia, logo nos primeiros meses." } },
+    { "@type": "Question", "name": "Existe taxa de adesão ou fidelidade?", "acceptedAnswer": { "@type": "Answer", "text": "Não há custo de ativação. O processo é 100% digital, gratuito e sem fidelidade obrigatória." } },
+    { "@type": "Question", "name": "A iGreen Energy é confiável?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A iGreen atua em parceria estratégica com a Vibra Energia (antiga BR Distribuidora), com operação respaldada pela Lei nº 14.300/2022 e fiscalização da ANEEL." } },
+    { "@type": "Question", "name": "Qual é a área de cobertura?", "acceptedAnswer": { "@type": "Answer", "text": "Atendemos as principais distribuidoras do Brasil. Você confirma a disponibilidade para o seu CEP durante o cadastro." } },
+    { "@type": "Question", "name": "Por que recebo 2 boletos ao aderir à Conexão Green?", "acceptedAnswer": { "@type": "Answer", "text": "Você passa a receber o boleto da distribuidora local (taxas obrigatórias, como iluminação pública e impostos) e o boleto da iGreen (a energia injetada pela usina, com desconto garantido). A soma dos dois é sempre menor do que você pagava antes." } },
+    { "@type": "Question", "name": "Quando começo a ver o desconto na conta?", "acceptedAnswer": { "@type": "Answer", "text": "O prazo para envio do primeiro boleto iGreen varia entre 60 e 180 dias, conforme a distribuidora. Se o cadastro já estiver ativo e a injeção de energia iniciado, o boleto é emitido no vencimento do próximo ciclo." } },
+    { "@type": "Question", "name": "O desconto muda com a bandeira tarifária?", "acceptedAnswer": { "@type": "Answer", "text": "O desconto é fixo sobre a energia injetada, conforme o contrato. As bandeiras tarifárias continuam sendo cobradas pela distribuidora sobre as taxas obrigatórias." } },
+    { "@type": "Question", "name": "Posso cadastrar a minha empresa?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Estabelecimentos comerciais e pequenas empresas podem cortar custos operacionais fixos em até 20% ao mês, sem investimento inicial de capital (CapEx)." } },
+    { "@type": "Question", "name": "O cadastro tem custo?", "acceptedAnswer": { "@type": "Answer", "text": "Nenhum. A adesão é 100% gratuita, sem taxa de entrada, mensalidade ou qualquer valor adiantado." } },
+    { "@type": "Question", "name": "Quais documentos preciso?", "acceptedAnswer": { "@type": "Answer", "text": "Para pessoa física, basta a conta de energia atual para simular o desconto e o aceite digital pelo celular. Para empresas, o atendimento orienta a documentação necessária." } },
+    { "@type": "Question", "name": "Quanto tempo leva para concluir o cadastro?", "acceptedAnswer": { "@type": "Answer", "text": "O processo é 100% digital e leva poucos minutos: cadastre-se online, envie uma foto da sua conta de luz e faça o aceite digital pelo celular." } },
+    { "@type": "Question", "name": "E se eu mudar de endereço?", "acceptedAnswer": { "@type": "Answer", "text": "Basta atualizar seus dados no app. O serviço segue você dentro da mesma área de concessão." } },
+    { "@type": "Question", "name": "Isso é pirâmide?", "acceptedAnswer": { "@type": "Answer", "text": "A iGreen presta serviços reais (energia, telefonia, seguro e recarga elétrica) a clientes reais, e você ganha sobre o que os seus clientes pagam. Indicar outros licenciados é opcional: dá para construir renda só com a sua carteira." } },
+    { "@type": "Question", "name": "Preciso ser licenciado para ganhar indicando?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Para ganhar cashback indicando amigos basta ser cliente iGreen: cadastre a conta de luz pelo link de autoconexão (grátis) e indique pelo app iGreen Club. A licença é para quem quer atender clientes como negócio, com comissão recorrente." } },
+    { "@type": "Question", "name": "Quanto posso ganhar?", "acceptedAnswer": { "@type": "Answer", "text": "Depende das conexões que você faz e de os clientes seguirem ativos. Não existe renda garantida. Use o simulador de ganhos para ver uma projeção com os percentuais oficiais." } },
+    { "@type": "Question", "name": "Preciso recrutar pessoas?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Até Executivo dá para subir só com os pontos da sua carteira. Formar equipe acelera os ganhos e passa a ser exigido a partir de Diretor." } },
+    { "@type": "Question", "name": "Preciso ter CNPJ ou ponto comercial?", "acceptedAnswer": { "@type": "Answer", "text": "Não é preciso ponto comercial nem estoque, e você pode começar como pessoa física. Para receber os repasses, a iGreen orienta sobre a emissão de nota fiscal." } },
+    { "@type": "Question", "name": "Como funciona a renovação da licença?", "acceptedAnswer": { "@type": "Answer", "text": "A licença vale 365 dias; a renovação tem o mesmo valor, pode ser corrigida pelo IPCA e tem 30 dias de carência para manter os bônus da rede." } }
+  ]
+};
+
 const groups = [
   {
     title: 'Sobre o serviço',
@@ -110,7 +138,7 @@ const groups = [
   },
 ];
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} pageSchema={faqSchema}>
 
   <section class="hero hero--tight">
     <div class="wrap hero__inner">

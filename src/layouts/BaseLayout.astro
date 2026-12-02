@@ -6,11 +6,119 @@ import SiteFooter from '../components/SiteFooter.astro';
 interface Props {
   title: string;
   description?: string;
+  pageSchema?: object;
 }
 
-const { title, description } = Astro.props;
+const { title, description, pageSchema } = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const siteUrl = 'https://liberom.github.io/igreen';
+
+// Shared schema for all pages
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "EnergyProvider",
+    "name": "iGreen",
+    "image": `${base}assets/iGreen_Verde_Claro.png`,
+    "@id": siteUrl,
+    "url": siteUrl,
+    "openingHours": "Seg-Sex 08:00-18:00",
+    "telephone": "+5531992012846",
+    "priceRange": "$",
+    "currenciesAccepted": ["BRL"],
+    "paymentAccepted": ["PIX", "Credit Card"],
+    "taxID": "44.159.238/0001-30",
+    "founder": {
+      "@type": "Person",
+      "name": "Amanda Durante",
+      "jobTitle": "Fundadora e CEO",
+      "description": "Pessoa determinada, que preza pelo que foi proposto, alcança e ultrapassa suas metas.",
+      "knowsLanguage": ["Portuguese", "English"],
+      "knowsAbout": [
+        "Vendas",
+        "Negociações",
+        "Energia",
+        "Administração de Empresas"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "iGreen Energy"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidade Federal de Uberlândia"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "Associação Brasileira das Entidades dos Mercados Financeiro e de Capitais"
+      },
+      "sameAs": ["https://www.linkedin.com/in/amanda-durante-0a98181a2/"]
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Marfim, 265 - Jaraguá",
+      "addressLocality": "Uberlândia",
+      "addressRegion": "Minas Gerais",
+      "postalCode": "38413-072",
+      "addressCountry": "BR"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -18.9261066,
+      "longitude": -48.3006263
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "Brazil"
+      }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/igreen.energy/",
+      "https://igreenenergy.com.br"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Produtos e Serviços",
+      "itemListElement": [
+        {
+          "@type": "OfferCatalog",
+          "name": "Energia",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conexão Green" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conexão Livre" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conexão Solar" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conexão Placas" } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Seguros",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conexão Seguros" } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Telecomunicações",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conexão Telecom" } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Expansão",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Licenciamento" } }
+          ]
+        }
+      ]
+    }
+  }
+];
+// Merge page-specific schema if provided
+const finalSchema = pageSchema ? [...schema, pageSchema] : schema;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -20,9 +128,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta name="theme-color" content="#040b16" />
     <meta name="color-scheme" content="dark, light" />
     <title>{title}</title>
-    <meta name="description" content={description ?? 'iGreen Energy — energia solar por assinatura, geração própria, veículos, conectividade e oportunidades.'} />
+    <meta name="description" content={description ?? 'Desconto na conta de luz, planos de celular acessíveis, seguros especializados e oportunidade de renda extra'} />
+    <meta name="keywords" content="Energia, Solar, Barata, Telefonia, Seguros, Trabalho, Renda, Empreenda" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description ?? 'Desconto na conta de luz, planos de celular acessíveis, seguros especializados e oportunidade de renda extra'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={`${base}assets/iGreen_Verde_Claro.png`} />
+    <meta property="og:url" content={Astro.url.href} />
     <link rel="icon" type="image/png" href={`${base}assets/G_Verde.png`} />
     <link rel="preload" as="image" href={`${base}assets/G_Verde.png`} fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(finalSchema)} />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
