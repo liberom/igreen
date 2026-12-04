@@ -5,20 +5,19 @@ Layout híbrido: navbar e heróis escuros, seções claras — inspirado no igre
 
 ## Páginas
 
-| Rota | Conteúdo |
-| --- | --- |
-| `/` | Oferta principal (estilo Hormozi) + iGreen Club + simulador de economia |
-| `/energia-por-assinatura` | Conexão Green + Conexão Livre |
-| `/geracao-propria` | Conexão Solar + Conexão Placas |
-| `/veiculos` | Conexão Mob + Conexão Seguros |
-| `/conectividade` | Conexão Telecom |
-| `/sobre-a-igreen` | História, marcos, números, parceiros e regulação da iGreen |
-| `/seja-licenciado` | Oportunidade + simulador de ganhos + licenças + carreira |
-| `/faq` | FAQ completo (linkado no menu e no rodapé) |
+| Rota                        | Conteúdo                                                               |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `/`                       | Oferta principal (estilo Hormozi) + iGreen Club + simulador de economia |
+| `/energia-por-assinatura` | Conexão Green + Conexão Livre                                         |
+| `/geracao-propria`        | Conexão Solar + Conexão Placas                                        |
+| `/veiculos`               | Conexão Mob + Conexão Seguros                                         |
+| `/conectividade`          | Conexão Telecom                                                        |
+| `/sobre-a-igreen`         | História, marcos, números, parceiros e regulação da iGreen          |
+| `/seja-licenciado`        | Oportunidade + simulador de ganhos + licenças + carreira               |
+| `/faq`                    | FAQ completo (linkado no menu e no rodapé)                             |
 
 O conteúdo institucional da página "Sobre a iGreen" veio de `D:\Projetos\VillaRep\iGreen\igreen_linkero.md`
-e das referências oficiais: marcos de 2021 a 2026, os 6 números, parceiros (Vibra, Comerc, TIM, Claro,
-BP Seguros) e regulação (ANEEL, Lei 14.300/2022, ABGD).
+e das referências oficiais: marcos de 2021 a 2026, os 6 números e regulação (ANEEL, Lei 14.300/2022, ABGD).
 
 O rodapé de todas as páginas mostra o licenciado: **Licenciado iGreen · Vinicius Libero Moreira · ID [placeholder]**.
 
@@ -33,17 +32,17 @@ npm run preview  # serve dist/
 
 ## Onde editar
 
-| O quê | Arquivo |
-| --- | --- |
-| Menu, licenciado, CNPJ, contatos | `src/data/site.ts` |
-| Links de conversão (cadastro, WhatsApp, seguros, mob) | `src/data/site.ts` → `export const links` |
-| Selo "em breve" nos botões | removido — todos os CTAs são links reais |
-| Simulador de economia (desconto) | `src/components/Simulator.astro` + `DISCOUNT` (padrão 0.2 = 20%) |
-| Simulador de ganhos (licenciados) | `src/components/EarningsSimulator.astro` |
-| Header, footer, `<head>` | `src/components/SiteHeader.astro`, `SiteFooter.astro`, `src/layouts/BaseLayout.astro` |
-| Visual / design system | `src/styles/global.css` |
-| Conteúdo das páginas | `src/pages/*.astro` |
-| Imagens e logos | `public/assets/` |
+| O quê                                                 | Arquivo                                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Menu, licenciado, CNPJ, contatos                       | `src/data/site.ts`                                                                        |
+| Links de conversão (cadastro, WhatsApp, seguros, mob) | `src/data/site.ts` → `export const links`                                              |
+| Selo "em breve" nos botões                            | removido — todos os CTAs são links reais                                                  |
+| Simulador de economia (desconto)                       | `src/components/Simulator.astro` + `DISCOUNT` (padrão 0.2 = 20%)                       |
+| Simulador de ganhos (licenciados)                      | `src/components/EarningsSimulator.astro`                                                  |
+| Header, footer, `<head>`                             | `src/components/SiteHeader.astro`, `SiteFooter.astro`, `src/layouts/BaseLayout.astro` |
+| Visual / design system                                 | `src/styles/global.css`                                                                   |
+| Conteúdo das páginas                                 | `src/pages/*.astro`                                                                       |
+| Imagens e logos                                        | `public/assets/`                                                                          |
 
 ## Links de conversão
 

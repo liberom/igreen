@@ -48,7 +48,7 @@ const highlights = [
   {
     icon: 'award' as const,
     name: 'Parceria estratégica',
-    text: 'Uma parceria que marcou o mercado. A união entre Gusttavo Lima, BP Seguradora e iGreen fortaleceu nosso ecossistema, conectando grandes marcas para oferecer ainda mais valor aos nossos clientes.',
+    text: 'Uma parceria que marcou o mercado. A união entre BP Seguradora e iGreen fortaleceu nosso ecossistema, conectando grandes marcas para oferecer ainda mais valor aos nossos clientes.',
   },
   {
     icon: 'car' as const,
@@ -64,29 +64,6 @@ const numbers = [
   { value: '+800 mil', label: 'clientes conectados' },
   { value: '+500', label: 'colaboradores internos' },
   { value: '3.000 m²', label: 'de sede própria no Brasil' },
-];
-
-const partners = [
-  {
-    group: 'Energia',
-    items: [
-      { name: 'Vibra Energia', text: 'Maior distribuidora de combustíveis e energia do Brasil (antiga BR Distribuidora).', href: 'https://www.vibraenergia.com.br/' },
-      { name: 'Comerc Energia', text: 'Líder nacional em soluções de transição energética e gestão no Mercado Livre de Energia.', href: 'https://www.comerc.com.br/' },
-    ],
-  },
-  {
-    group: 'Telecomunicações',
-    items: [
-      { name: 'TIM', text: 'Uma das maiores operadoras de telecomunicações do Brasil, com cobertura móvel e conectividade digital em todo o país.', href: 'https://www.tim.com.br/' },
-      { name: 'Claro', text: 'Um dos maiores conglomerados de telecomunicações da América Latina, com redes móveis, banda larga e soluções integradas.', href: 'https://www.claro.com.br/' },
-    ],
-  },
-  {
-    group: 'Seguros',
-    items: [
-      { name: 'BP Seguros', text: 'Com sede em Belo Horizonte e integrante do Grupo BP, atua em bens e danos com foco em soluções flexíveis de seguro automotivo com cobertura nacional.', href: 'https://www.bpseguradora.com.br/' },
-    ],
-  },
 ];
 
 const regulation = [
@@ -163,6 +140,16 @@ const regulation = [
         ))}
       </div>
 
+      <div class="video-grid" style="margin-top:26px">
+        <Video
+          id="88q9CjmxCOc?si=YVelOJgfyitgjl4I"
+          title="iGreen: Aqui o futuro já está acontecendo."
+        />
+        <Video
+          id="JXuxg6WG21E"
+          title="Prêmio Reclame AQUI RA1000 — 2025"
+        />
+      </div>
     </div>
   </section>
 
@@ -183,46 +170,6 @@ const regulation = [
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <!-- PARCEIROS -->
-  <section class="section" id="parceiros">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="kicker kicker--light">Líderes de mercado</p>
-        <h2 class="section__title">Parcerias que <em>dão respaldo</em></h2>
-        <p class="section__sub">
-          Contamos com o respaldo de quem domina o mercado de energia, telecomunicações e seguros no Brasil.
-        </p>
-      </div>
-
-      <div class="timeline-partners">
-        {partners.map((group) => (
-          <div class="partner-group">
-            <h3 class="partner-group__title">{group.group}</h3>
-            <div class="grid grid--2">
-              {group.items.map((partner) => (
-                <a class="card card--link" href={partner.href} target="_blank" rel="noopener">
-                  <h3>{partner.name} <span aria-hidden="true">↗</span></h3>
-                  <p>{partner.text}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div class="video-grid" style="margin-top:26px">
-        <Video
-          id="88q9CjmxCOc?si=YVelOJgfyitgjl4I"
-          title="iGreen: Aqui o futuro já está acontecendo."
-        />
-        <Video
-          id="JXuxg6WG21E"
-          title="Prêmio Reclame AQUI RA1000 — 2025"
-        />
-      </div>
     </div>
   </section>
 
