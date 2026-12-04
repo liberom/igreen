@@ -17,7 +17,7 @@ export const navLinks: NavLink[] = [
 ];
 
 export const licensee = {
-  role: 'Licenciado iGreen',
+  role: 'Licenciado Autorizado iGreen Energy',
   name: 'Vinicius Libero Moreira',
   id: '197608',
 };

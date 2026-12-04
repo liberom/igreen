@@ -14,11 +14,11 @@ const faqSchema = {
   "mainEntity": [
     { "@type": "Question", "name": "O que é a Conexão Green?", "acceptedAnswer": { "@type": "Answer", "text": "É um modelo inteligente de energia solar por assinatura. Você consome energia limpa gerada em fazendas solares parceiras e injetada diretamente na rede da sua distribuidora local, garantindo economia na sua fatura sem instalar nada no seu imóvel." } },
     { "@type": "Question", "name": "Preciso instalar placas solares ou fazer obras?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Você não gasta com equipamentos, reformas ou alteração na fiação da sua casa ou empresa." } },
-    { "@type": "Question", "name": "Quanto eu consigo economizar na conta de luz?", "acceptedAnswer": { "@type": "Answer", "text": "A economia garantida é de 10% a 20% de desconto direto na sua fatura mensal de energia, logo nos primeiros meses." } },
+    { "@type": "Question", "name": "Quanto eu consigo economizar na conta de luz?", "acceptedAnswer": { "@type": "Answer", "text": "A economia estimada é de 10% a 20% de desconto direto na sua fatura mensal de energia, nos primeiros meses, variando conforme distribuidora, consumo e regras vigentes." } },
     { "@type": "Question", "name": "Existe taxa de adesão ou fidelidade?", "acceptedAnswer": { "@type": "Answer", "text": "Não há custo de ativação. O processo é 100% digital, gratuito e sem fidelidade obrigatória." } },
     { "@type": "Question", "name": "A iGreen Energy é confiável?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A iGreen atua em parceria estratégica com a Vibra Energia (antiga BR Distribuidora), com operação respaldada pela Lei nº 14.300/2022 e fiscalização da ANEEL." } },
     { "@type": "Question", "name": "Qual é a área de cobertura?", "acceptedAnswer": { "@type": "Answer", "text": "Atendemos as principais distribuidoras do Brasil. Você confirma a disponibilidade para o seu CEP durante o cadastro." } },
-    { "@type": "Question", "name": "Por que recebo 2 boletos ao aderir à Conexão Green?", "acceptedAnswer": { "@type": "Answer", "text": "Você passa a receber o boleto da distribuidora local (taxas obrigatórias, como iluminação pública e impostos) e o boleto da iGreen (a energia injetada pela usina, com desconto garantido). A soma dos dois é sempre menor do que você pagava antes." } },
+    { "@type": "Question", "name": "Por que recebo 2 boletos ao aderir à Conexão Green?", "acceptedAnswer": { "@type": "Answer", "text": "Você passa a receber o boleto da distribuidora local (taxas obrigatórias, como iluminação pública e impostos) e o boleto da iGreen (a energia injetada pela usina, com desconto estimado). A soma das cobranças costuma ser menor que o valor anterior, porém o resultado varia conforme a distribuidora, o consumo e as regras vigentes." } },
     { "@type": "Question", "name": "Quando começo a ver o desconto na conta?", "acceptedAnswer": { "@type": "Answer", "text": "O prazo para envio do primeiro boleto iGreen varia entre 60 e 180 dias, conforme a distribuidora. Se o cadastro já estiver ativo e a injeção de energia iniciado, o boleto é emitido no vencimento do próximo ciclo." } },
     { "@type": "Question", "name": "O desconto muda com a bandeira tarifária?", "acceptedAnswer": { "@type": "Answer", "text": "O desconto é fixo sobre a energia injetada, conforme o contrato. As bandeiras tarifárias continuam sendo cobradas pela distribuidora sobre as taxas obrigatórias." } },
     { "@type": "Question", "name": "Posso cadastrar a minha empresa?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Estabelecimentos comerciais e pequenas empresas podem cortar custos operacionais fixos em até 20% ao mês, sem investimento inicial de capital (CapEx)." } },
@@ -49,7 +49,7 @@ const groups = [
       },
       {
         q: 'Quanto eu consigo economizar na conta de luz?',
-        a: 'A economia garantida é de 10% a 20% de desconto direto na sua fatura mensal de energia, logo nos primeiros meses.',
+        a: 'A economia estimada é de 10% a 20% de desconto direto na sua fatura mensal de energia, nos primeiros meses, variando conforme distribuidora, consumo e regras vigentes.',
       },
       {
         q: 'Existe taxa de adesão ou fidelidade?',
@@ -70,7 +70,7 @@ const groups = [
     items: [
       {
         q: 'Por que recebo 2 boletos ao aderir à Conexão Green?',
-        a: 'Você passa a receber o boleto da distribuidora local (taxas obrigatórias, como iluminação pública e impostos) e o boleto da iGreen (a energia injetada pela usina, com desconto garantido). A soma dos dois é sempre menor do que você pagava antes.',
+        a: 'Você passa a receber o boleto da distribuidora local (taxas obrigatórias, como iluminação pública e impostos) e o boleto da iGreen (a energia injetada pela usina, com desconto estimado). A soma das cobranças costuma ser menor que o valor anterior, porém o resultado varia conforme a distribuidora, o consumo e as regras vigentes.',
       },
       {
         q: 'Quando começo a ver o desconto na conta?',
@@ -147,6 +147,21 @@ const groups = [
       <p class="hero__sub">
         Dúvidas sobre energia por assinatura, economia na conta de luz, cadastro e o programa de licenciados.
       </p>
+    </div>
+  </section>
+
+  <!-- AVISOS OBRIGATÓRIOS -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap" style="max-width:840px">
+      <h2 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h2>
+      <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
+        <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
+        <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
+        <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
+        <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
+        <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
+        <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
+      </ul>
     </div>
   </section>
 
