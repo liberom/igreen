@@ -7,6 +7,7 @@ import { company } from '../data/site';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
+const breadcrumbs = [{"name": "Início", "href": "/"}, {"name": "Sobre a iGreen", "href": "/sobre-a-igreen"}];
 const title = 'Sobre a iGreen — História, marcos e números | iGreen Energy';
 const description = 'Conheça a trajetória da iGreen: fundada em 2021, mais de 800 mil clientes, 40 mil licenciados e um ecossistema de energia, telecom, seguros e mobilidade elétrica.';
 
@@ -94,7 +95,7 @@ const regulation = [
   { icon: 'globe' as const, name: 'ABGD', text: 'Associação Brasileira de Geração Distribuída, referência do setor de geração distribuída no país.' },
 ];
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
 
   <section class="hero hero--tight">
     <div class="wrap hero__inner">
@@ -104,21 +105,6 @@ const regulation = [
         A maior plataforma de soluções sustentáveis do Brasil. Uma empresa que integra soluções em energia,
         seguro, telefonia, tecnologia e empreendedorismo para transformar e enriquecer a vida das pessoas.
       </p>
-    </div>
-  </section>
-
-  <!-- AVISOS OBRIGATÓRIOS -->
-  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap" style="max-width:840px">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h2>
-      <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
-        <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
-        <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
-        <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
-        <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
-        <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
-        <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
-      </ul>
     </div>
   </section>
 
@@ -259,6 +245,19 @@ const regulation = [
             <p>{item.text}</p>
           </div>
         ))}
+      </div>
+
+      <!-- INFORMAÇÕES OBRIGATÓRIAS -->
+      <div style="margin-top:32px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)">
+        <h3 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h3>
+        <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
+          <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
+          <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
+          <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
+          <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
+          <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
+          <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
+        </ul>
       </div>
 
       <p class="partner-address">

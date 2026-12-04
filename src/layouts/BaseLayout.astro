@@ -7,9 +7,10 @@ interface Props {
   title: string;
   description?: string;
   pageSchema?: object;
+  breadcrumbs?: Array<{ name: string; href: string }>;
 }
 
-const { title, description, pageSchema } = Astro.props;
+const { title, description, pageSchema, breadcrumbs } = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const siteUrl = 'https://liberom.github.io/igreen';
@@ -119,6 +120,21 @@ const schema = [
 ];
 // Merge page-specific schema if provided
 const finalSchema = pageSchema ? [...schema, pageSchema] : schema;
+
+// Generate BreadcrumbList schema if breadcrumbs provided
+if (breadcrumbs && breadcrumbs.length > 0) {
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": breadcrumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": crumb.name,
+      "item": crumb.href.startsWith("http") ? crumb.href : `${siteUrl}${crumb.href}`
+    }))
+  };
+  finalSchema.push(breadcrumbSchema);
+}
 ---
 <!doctype html>
 <html lang="pt-BR">

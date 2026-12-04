@@ -4,6 +4,7 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { links } from '../data/site';
 
+const breadcrumbs = [{"name": "Início", "href": "/"}, {"name": "Perguntas Frequentes", "href": "/faq"}];
 const title = 'Perguntas Frequentes — iGreen Energy';
 const description = 'Todas as dúvidas sobre energia solar por assinatura, economia na conta de luz, cadastro e o programa de licenciados iGreen.';
 
@@ -27,7 +28,7 @@ const faqSchema = {
     { "@type": "Question", "name": "Quanto tempo leva para concluir o cadastro?", "acceptedAnswer": { "@type": "Answer", "text": "O processo é 100% digital e leva poucos minutos: cadastre-se online, envie uma foto da sua conta de luz e faça o aceite digital pelo celular." } },
     { "@type": "Question", "name": "E se eu mudar de endereço?", "acceptedAnswer": { "@type": "Answer", "text": "Basta atualizar seus dados no app. O serviço segue você dentro da mesma área de concessão." } },
     { "@type": "Question", "name": "Isso é pirâmide?", "acceptedAnswer": { "@type": "Answer", "text": "A iGreen presta serviços reais (energia, telefonia, seguro e recarga elétrica) a clientes reais, e você ganha sobre o que os seus clientes pagam. Indicar outros licenciados é opcional: dá para construir renda só com a sua carteira." } },
-    { "@type": "Question", "name": "Preciso ser licenciado para ganhar indicando?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Para ganhar cashback indicando amigos basta ser cliente iGreen: cadastre a conta de luz pelo link de autoconexão (grátis) e indique pelo app iGreen Club. A licença é para quem quer atender clientes como negócio, com comissão recorrente." } },
+    { "@type": "Question", "name": "Preciso ser licenciado para ganhar indicando?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Para ganhar cashback indicando amigos basta ser cliente iGreen: cadastre a conta de luz pelo link de autoconexão (grátis) e indique pelo app iGreen Club. A licença é para quem quer atender clientes como negócio, com comissão recorrente. Cashback conforme regras do programa oficial iGreen Club." } },
     { "@type": "Question", "name": "Quanto posso ganhar?", "acceptedAnswer": { "@type": "Answer", "text": "Depende das conexões que você faz e de os clientes seguirem ativos. Não existe renda garantida. Use o simulador de ganhos para ver uma projeção com os percentuais oficiais." } },
     { "@type": "Question", "name": "Preciso recrutar pessoas?", "acceptedAnswer": { "@type": "Answer", "text": "Não. Até Executivo dá para subir só com os pontos da sua carteira. Formar equipe acelera os ganhos e passa a ser exigido a partir de Diretor." } },
     { "@type": "Question", "name": "Preciso ter CNPJ ou ponto comercial?", "acceptedAnswer": { "@type": "Answer", "text": "Não é preciso ponto comercial nem estoque, e você pode começar como pessoa física. Para receber os repasses, a iGreen orienta sobre a emissão de nota fiscal." } },
@@ -116,7 +117,7 @@ const groups = [
       },
       {
         q: 'Preciso ser licenciado para ganhar indicando?',
-        a: 'Não. Para ganhar cashback indicando amigos basta ser cliente iGreen: cadastre a conta de luz pelo link de autoconexão (grátis) e indique pelo app iGreen Club. A licença é para quem quer atender clientes como negócio, com comissão recorrente.',
+        a: 'Não. Para ganhar cashback indicando amigos basta ser cliente iGreen: cadastre a conta de luz pelo link de autoconexão (grátis) e indique pelo app iGreen Club. A licença é para quem quer atender clientes como negócio, com comissão recorrente. Cashback conforme regras do programa oficial iGreen Club.',
       },
       {
         q: 'Quanto posso ganhar?',
@@ -138,7 +139,7 @@ const groups = [
   },
 ];
 ---
-<BaseLayout title={title} description={description} pageSchema={faqSchema}>
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
 
   <section class="hero hero--tight">
     <div class="wrap hero__inner">
@@ -150,24 +151,30 @@ const groups = [
     </div>
   </section>
 
-  <!-- AVISOS OBRIGATÓRIOS -->
-  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap" style="max-width:840px">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h2>
-      <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
-        <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
-        <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
-        <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
-        <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
-        <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
-        <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
-      </ul>
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap" style="max-width:840px">
       <Faq groups={groups} />
+    </div>
+  </section>
+
+  <!-- OPERAÇÃO REGULADA -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap" style="max-width:840px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Operação regulada</p>
+        <h2 class="section__title">Transparência <em>em cada conexão</em></h2>
+      </div>
+      <div style="margin-top:20px;padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)">
+        <h3 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h3>
+        <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
+          <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
+          <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
+          <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
+          <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
+          <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
+          <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
+        </ul>
+      </div>
     </div>
   </section>
 

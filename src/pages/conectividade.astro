@@ -5,10 +5,11 @@ import CtaBand from '../components/CtaBand.astro';
 import Video from '../components/Video.astro';
 import { links } from '../data/site';
 
+const breadcrumbs = [{"name": "Início", "href": "/"}, {"name": "Conectividade", "href": "/conectividade"}];
 const title = 'Conectividade — Conexão Telecom | iGreen Energy';
 const description = 'Telefonia móvel com a Conexão Telecom: parceria com TIM e Claro, banda cumulativa e planos customizáveis sem fidelidade.';
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
 
   <section class="hero hero--tight">
     <div class="wrap hero__inner">
@@ -17,21 +18,6 @@ const description = 'Telefonia móvel com a Conexão Telecom: parceria com TIM e
       <p class="hero__sub">
         Telefonia móvel com o melhor sinal e internet que não se perde no fim do mês.
       </p>
-    </div>
-  </section>
-
-  <!-- AVISOS OBRIGATÓRIOS -->
-  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap" style="max-width:840px">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h2>
-      <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
-        <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
-        <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
-        <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
-        <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
-        <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
-        <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
-      </ul>
     </div>
   </section>
 
@@ -114,6 +100,27 @@ const description = 'Telefonia móvel com a Conexão Telecom: parceria com TIM e
           id="bf7xcIH5A-k"
           title="iGreen Cast — O que a iGreen Telecom está fazendo para revolucionar o mercado?"
         />
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERAÇÃO REGULADA -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap" style="max-width:840px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Operação regulada</p>
+        <h2 class="section__title">Transparência <em>em cada conexão</em></h2>
+      </div>
+      <div style="margin-top:20px;padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)">
+        <h3 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h3>
+        <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
+          <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
+          <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
+          <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
+          <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
+          <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
+          <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
+        </ul>
       </div>
     </div>
   </section>

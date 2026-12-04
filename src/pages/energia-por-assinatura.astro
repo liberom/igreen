@@ -5,13 +5,14 @@ import CtaBand from "../components/CtaBand.astro";
 import Video from "../components/Video.astro";
 import { links } from "../data/site";
 
-const title =
+const breadcrumbs = [{"name": "Início", "href": "/"}, {"name": "Energia por Assinatura", "href": "/energia-por-assinatura"}];
+const title = 
   "Energia por assinatura — Conexão Green e Conexão Livre | iGreen Energy";
 const description =
   "Energia solar por assinatura para residências e comércios (Conexão Green, até 20%) e Mercado Livre de Energia para empresas (Conexão Livre, até 30%).";
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
   <section class="hero hero--tight">
     <div class="wrap hero__inner">
       <p class="kicker">Soluções de energia</p>
@@ -23,21 +24,6 @@ const description =
         residências e comércios (Grupo B) e a Conexão Livre para empresas em
         alta tensão (Grupo A).
       </p>
-    </div>
-  </section>
-
-  <!-- AVISOS OBRIGATÓRIOS -->
-  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap" style="max-width:840px">
-      <h2 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h2>
-      <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
-        <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
-        <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
-        <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
-        <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
-        <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
-        <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
-      </ul>
     </div>
   </section>
 
@@ -295,6 +281,27 @@ const description =
             <li>Telefone</li>
           </ol>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERAÇÃO REGULADA -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap" style="max-width:840px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Operação regulada</p>
+        <h2 class="section__title">Transparência <em>em cada conexão</em></h2>
+      </div>
+      <div style="margin-top:20px;padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)">
+        <h3 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h3>
+        <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
+          <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
+          <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
+          <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
+          <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
+          <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
+          <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
+        </ul>
       </div>
     </div>
   </section>
