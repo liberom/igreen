@@ -44,6 +44,41 @@ npm run preview  # serve dist/
 | Conteúdo das páginas                                 | `src/pages/*.astro`                                                                       |
 | Imagens e logos                                        | `public/assets/`                                                                          |
 
+## SEO / AEO / GEO
+
+O projeto inclui a camada técnica de descoberta e citação para buscadores e motores de IA:
+
+| Arquivo | Função |
+| --- | --- |
+| `public/robots.txt` | Permite rastreamento total (inclusive treinamento), declara `Content-Signal` e aponta o sitemap. |
+| `public/sitemap.xml` | Lista as 8 páginas canônicas com `lastmod`. |
+| `public/llms.txt` | Índice curado em Markdown para LLMs e agentes, no formato v2. |
+| `public/llms-full.txt` | Corpus completo consolidado das oito páginas. |
+| `public/humans.txt` | Informações de equipe, operador e origem do site. |
+| `public/site.webmanifest` | Manifesto PWA, com ícones 192/512/maskable e atalhos. |
+| `public/**/index.md` | Versões em Markdown de cada página, referenciadas por `rel="alternate"` e `rel="describedby"` no `<head>`. |
+
+O `BaseLayout.astro` também adiciona `canonical`, `og:image` absoluta, tags Open Graph/Twitter, ícone Apple e o JSON-LD de `Organization` + `WebSite` (com breadcrumbs e FAQPage na página `/faq/`).
+
+Para regerar o corpus completo após editar alguma versão Markdown:
+
+```bash
+npm run generate:llms
+```
+
+O script `scripts/generate-llms-full.mjs` lê as oito páginas de `public/` e regenera `public/llms-full.txt`. Ele roda automaticamente antes de `npm run build` (`prebuild`).
+
+Depois de publicar, valide em produção:
+
+```bash
+curl -s https://economizenaconta.com.br/robots.txt
+curl -s https://economizenaconta.com.br/sitemap.xml
+curl -s https://economizenaconta.com.br/llms.txt
+curl -s https://economizenaconta.com.br/site.webmanifest
+```
+
+Observação: o `robots.txt` atual permite todos os robôs, inclusive treinamento. Se quiser restringir o treinamento no futuro, bloqueie apenas os bots de treinamento (GPTBot, ClaudeBot, Google-Extended, CCBot, meta-externalagent etc.) e ajuste o `Content-Signal` para `ai-train=no`; isso não precisa bloquear OAI-SearchBot, Claude-SearchBot, PerplexityBot nem o Googlebot.
+
 ## Links de conversão
 
 Todos os URLs longos ficam apenas no `href` — nunca aparecem como texto visível (os botões dizem

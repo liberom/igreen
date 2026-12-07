@@ -1,0 +1,579 @@
+# iGreen Energy — Corpus completo para LLMs
+
+> Corpus consolidado em Markdown das oito páginas do site iGreen Energy. Versão: 07/12/2026.
+>
+> Operador: Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+>
+> Este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+---
+
+# Economize até 20% na Conta de Luz | Oportunidades iGreen
+
+> iGreen Energy é um ecossistema brasileiro de energia solar por assinatura, geração própria, telefonia, seguros e mobilidade elétrica. Esta página apresenta a oferta principal: desconto na fatura de luz sem instalar placas, sem obras e sem taxa de adesão, além do iGreen Club e do simulador de economia.
+
+**Página:** https://economizenaconta.com.br/  
+**Última atualização:** 07/12/2026  
+**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## O problema
+
+A conta de luz é influenciada por bandeiras tarifárias, custos de geração, transmissão e encargos setoriais. Em períodos de seca, as hidrelétricas geram menos e usinas térmicas mais caras são acionadas; o cliente passa a pagar mais. Para famílias e empresas, isso pode corroer o orçamento todo mês.
+
+- **Bandeiras tarifárias:** aumentos constantes e imprevisíveis no custo da eletricidade cobrados pelas concessionárias.
+- **Seca e termelétricas:** com menos água nos reservatórios, usinas térmicas mais caras entram em operação e a tarifa sobe.
+- **Peso no orçamento:** despesas fixas com energia afetam o orçamento da casa ou da empresa.
+
+## A solução: energia solar por assinatura
+
+O modelo é descrito como o “Netflix da energia”: o cliente se conecta a uma usina solar já existente e recebe desconto direto na conta de luz. A energia continua chegando pela distribuidora local; o que muda é a origem e o preço. Não é necessário instalar painéis nem fazer obras.
+
+- Regulamentado pela Lei 14.300/2022 e fiscalizado pela ANEEL.
+- Energia 100% limpa, com créditos de fazendas solares parceiras.
+- Ativação 100% digital, com foto da conta de luz e sem visita técnica.
+- A iGreen investe e opera a usina; o cliente não responde por manutenção.
+
+## A oferta
+
+| Item | O que inclui |
+|---|---|
+| Desconto | Até 20% na fatura mensal, conforme distribuidora, consumo e contrato |
+| Investimento | R$ 0 para aderir; sem compra de placas |
+| Obras | Nenhuma alteração em fiação, telhado ou imóvel |
+| Manutenção | Responsabilidade da iGreen; o cliente não recebe placas |
+| Fidelidade | Sem fidelidade obrigatória; cancelamento conforme o contrato |
+| Custo fixo | Sem mensalidade, taxa de adesão ou valor adiantado |
+
+O total para começar é R$ 0,00. Os percentuais são estimativas e não garantem economia constante. A economia estimada citada no site é de 8% a 20% nos primeiros meses, variando conforme distribuidora, consumo e regras vigentes.
+
+## iGreen Club
+
+O iGreen Club é um bônus gratuito para clientes ativados, com acesso a descontos em mais de 30.000 lojas e cerca de 600 mil produtos e serviços em todo o Brasil. Inclui cashback por indicação, conforme o programa oficial, e participação em sorteio anual de cruzeiro para duas pessoas, sujeito a regulamento. Os descontos variam por loja e por disponibilidade.
+
+## Simulador de economia
+
+O simulador estima a economia com base no valor médio da conta de luz e uma simulação de 20% de desconto. Exemplos de faixas: casa R$ 300, empresa R$ 800, condomínio R$ 1.500. O resultado é ilustrativo e varia por estado e distribuidora.
+
+## Como funciona a ativação
+
+1. Cadastro online com dados e foto da conta de luz.
+2. A IA verifica a disponibilidade na região e calcula o desconto estimado.
+3. Aceite digital pelo celular; o desconto passa a ser aplicado mensalmente.
+
+O prazo para o primeiro boleto iGreen varia de 60 a 180 dias, conforme a distribuidora. O cliente pode receber dois boletos: o da distribuidora (taxas obrigatórias, como iluminação pública e impostos) e o da iGreen (energia injetada com desconto estimado). A soma costuma ser menor que a fatura anterior, mas o resultado varia.
+
+## Resultados
+
+Segundo o site: +R$ 150 mi em economia gerada, +1.000 usinas solares em operação, +500 colaboradores, 4,8 estrelas no Google Reviews e 8,2 no Reclame Aqui. Os números são divulgados pela iGreen.
+
+## Objeções comuns
+
+- **Isso é golpe?** Não. A iGreen opera respaldada pela Lei 14.300/2022 e fiscalizada pela ANEEL.
+- **E se faltar sol?** A casa continua conectada à rede da distribuidora; a energia injetada vem das fazendas solares parceiras.
+- **Tem fidelidade ou multa?** Não há fidelidade obrigatória; o cancelamento segue as condições do contrato.
+- **Vou pagar dois boletos?** Pode ser: um da distribuidora e outro da iGreen; o total costuma ser menor, mas varia.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Página de energia por assinatura](https://economizenaconta.com.br/energia-por-assinatura/index.md)
+- [Página de perguntas frequentes](https://economizenaconta.com.br/faq/index.md)
+- [Site oficial da iGreen](https://www.igreenenergy.com.br/)
+
+---
+
+---
+
+# Energia por assinatura: Conexão Green e Conexão Livre
+
+> Duas fórmulas de pagar menos na conta de luz: Conexão Green para residências e comércios (Grupo B) e Conexão Livre para empresas em alta e média tensão (Grupo A), por meio do Mercado Livre de Energia.
+
+**Página:** https://economizenaconta.com.br/energia-por-assinatura/  
+**Última atualização:** 07/12/2026  
+**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## Conexão Green (Grupo B)
+
+É energia solar por assinatura para residências e comércios. O cliente se conecta a uma usina solar já existente e recebe desconto direto na conta de luz, sem instalar painéis e sem reformas.
+
+- **Zero investimento e até 20% de economia:** sem taxas de adesão, sem compra de placas e sem obras no imóvel.
+- **100% digital:** ativação em poucos minutos por foto da conta de luz.
+- **Energia limpa:** créditos de energia renovável gerados em fazendas solares parceiras.
+- **Manutenção inclusa:** a usina é da iGreen; o cliente não recebe equipamentos nem responde por manutenção.
+
+### Painel próprio x assinatura iGreen
+
+| Critério | Painel próprio | Assinatura iGreen |
+|---|---|---|
+| Investimento inicial | Depende do projeto e do orçamento | R$ 0 |
+| Instalação no telhado | Sim, obra necessária | Não |
+| Manutenção | Por conta do cliente | Sem painéis no imóvel |
+| Início da economia | Após instalação (~3 meses) | Em até 90 dias |
+| Fidelidade | Equipamento é seu | Consulte as condições |
+
+O desconto estimado varia por estado, distribuidora, consumo e regras vigentes. Percentuais e condições constam do contrato assinado.
+
+## Conexão Livre (Grupo A)
+
+É o Mercado Livre de Energia para empresas em alta e média tensão (Grupo A), com economia de grande escala no custo de energia.
+
+- **Até 30% de redução:** economia para empresas do Grupo A, conforme contrato e regras vigentes.
+- **Liberdade de fornecedor:** compra direta no Mercado Livre com previsibilidade orçamentária.
+- **Gestão especializada:** suporte regulatório e operacional orquestrado por líderes do setor.
+
+O desconto estimado varia por estado, distribuidora, consumo e regras vigentes. Percentuais e condições constam do contrato assinado.
+
+## Como funciona
+
+1. **Cadastre-se:** inscrição gratuita e 100% online, em poucos minutos.
+2. **Conexão à usina:** a iGreen aloca a conta em uma usina solar próxima da região.
+3. **Injeção na rede:** a energia limpa gerada vai para a rede da distribuidora.
+4. **Desconto mensal:** a fatura chega com o desconto estimado contratado.
+
+## Documentos necessários
+
+O envio é 100% digital, por foto, direto pelo celular.
+
+**Pessoa Física (PF)**
+
+- Conta de luz mais recente.
+- Documento do titular com foto — CNH ou RG.
+- E-mail.
+- Telefone.
+
+**Pessoa Jurídica (PJ)**
+
+- Cartão CNPJ.
+- Contrato Social.
+- Conta de luz mais recente.
+- RG ou CNH do responsável administrativo.
+- E-mail.
+- Telefone.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Página inicial](https://economizenaconta.com.br/index.md)
+- [Geração própria](https://economizenaconta.com.br/geracao-propria/index.md)
+- [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md)
+
+---
+
+---
+
+# Geração própria: Conexão Solar e Conexão Placas
+
+> Para quem quer os painéis físicos no imóvel, a iGreen oferece duas modalidades: Conexão Solar, em que a iGreen investe e o sistema se torna do cliente ao final do contrato, e Conexão Placas, com projetos de engenharia para compra.
+
+**Página:** https://economizenaconta.com.br/geracao-propria/  
+**Última atualização:** 07/12/2026  
+**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## Conexão Solar: sua usina sem investimento
+
+- **A iGreen investe por você:** a iGreen arca com todo o investimento e a instalação das placas solares no imóvel.
+- **Economia imediata:** o cliente começa a economizar na hora e, ao final do contrato, o sistema passa a ser 100% do cliente.
+
+## Conexão Placas: projetos de engenharia sob medida
+
+- **Projeto sob medida:** projetos fotovoltaicos customizados para o imóvel, com instalação e suporte técnico.
+- **Compra direta:** para quem prefere comprar o próprio sistema à vista ou via financiamento bancário.
+
+## Qual escolher?
+
+| Critério | Conexão Solar | Conexão Placas |
+|---|---|---|
+| Investimento inicial | R$ 0 (iGreen investe) | À vista ou financiado |
+| Quem é o dono do sistema | O cliente, ao final do contrato | O cliente, desde a instalação |
+| Instalação e suporte | Incluídos | Incluídos |
+| Indicado para | Quer economizar sem investir | Quer o sistema próprio |
+
+Valores, prazos e condições variam conforme o projeto e a região. Consulte o licenciado.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Página inicial](https://economizenaconta.com.br/index.md)
+- [Energia por assinatura](https://economizenaconta.com.br/energia-por-assinatura/index.md)
+- [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md)
+
+---
+
+---
+
+# Veículos: Conexão Mob e Conexão Seguros
+
+> Infraestrutura de recarga para veículos elétricos com a Conexão Mob e proteção veicular simples e sem burocracia com a Conexão Seguros, em parceria com a BP Seguradora.
+
+**Página:** https://economizenaconta.com.br/veiculos/  
+**Última atualização:** 07/12/2026  
+**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## Conexão Mob: infraestrutura de eletropostos
+
+A Conexão Mob oferece infraestrutura para recarga de veículos elétricos e é uma excelente opção de investimento para comércios, frotas e postos.
+
+- Aplicativo para localizar, iniciar e acompanhar recargas.
+- Excelente opção como investimento.
+- Atendimento a diferentes perfis de consumo e rotatividade.
+
+| Potência | Tempo aproximado | Indicado para |
+|---|---|---|
+| 7 kW | ~4 horas (carga lenta) | Comércios como pousadas, com o carro estacionado por mais tempo |
+| 40 kW | ~1 hora (carga rápida) | Shopping centers e ambientes com alto fluxo de veículos |
+| 80 kW | 25 minutos (carga ultra-rápida) | Postos de combustível e operações de alta rotatividade |
+
+O cliente pode investir em um novo eletroposto ou migrar a operação atual para a iGreen.
+
+## Conexão Seguros: proteção veicular
+
+A Conexão Seguros oferece seguro auto e moto com pagamento mensal, planos flexíveis e sem fidelidade, com cobertura nacional e foco em veículos elétricos e híbridos, em parceria com a BP Seguradora.
+
+- **BP Seguradora:** parceria especializada em veículos elétricos e híbridos.
+- **Flexível e sem fidelidade:** pagamento mensal e planos flexíveis.
+- **Cashback por indicação:** conforme as regras do programa oficial.
+- **Cobertura para o dia a dia:** seguro auto e moto com cobertura nacional, especializado em veículos elétricos e híbridos.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Página inicial](https://economizenaconta.com.br/index.md)
+- [Conectividade](https://economizenaconta.com.br/conectividade/index.md)
+- [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md)
+
+---
+
+---
+
+# Conectividade: Conexão Telecom
+
+> Telefonia móvel com internet que acumula: os gigabytes não utilizados no mês voltam como saldo no mês seguinte, com cobertura nacional, 5G e planos customizáveis sem fidelidade.
+
+**Página:** https://economizenaconta.com.br/conectividade/  
+**Última atualização:** 07/12/2026  
+**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## Internet que acumula e sinal que não cai
+
+A iGreen vai além da energia elétrica. Com a Conexão Telecom, os gigabytes que o cliente não usou voltam como saldo no mês seguinte.
+
+- **Cobertura nacional:** parceria com as maiores operadoras do Brasil, com captação automática do melhor sinal disponível.
+- **Banda cumulativa:** os dados não utilizados acumulam para o mês seguinte.
+- **Planos customizáveis:** é possível aumentar ou diminuir os gigabytes quando quiser, sem ficar preso a uma franquia.
+- **Cobertura 5G:** internet de alta velocidade e cobertura nacional.
+
+## Vantagens de ser cliente
+
+- Sem fidelidade.
+- Dados que acumulam.
+- Cobertura 5G de alta velocidade.
+- Cashback por indicação, conforme as regras do programa oficial.
+
+## Portabilidade
+
+O cliente pode fazer a portabilidade pelo site oficial da Conexão Telecom. O link de conversão está no botão da página HTML; este arquivo de Markdown não contém tokens de rastreio.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Página inicial](https://economizenaconta.com.br/index.md)
+- [Veículos e proteção](https://economizenaconta.com.br/veiculos/index.md)
+- [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md)
+
+---
+
+---
+
+# Sobre a iGreen: história, marcos e números
+
+> A maior plataforma de soluções sustentáveis do Brasil. A iGreen integra energia, seguro, telefonia, tecnologia e empreendedorismo para transformar e enriquecer a vida das pessoas.
+
+**Página:** https://economizenaconta.com.br/sobre-a-igreen/  
+**Última atualização:** 07/12/2026  
+**Operador do site:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).  
+**Empresa citada:** iGreen Energia Comércio e Serviços LTDA (CNPJ 44.159.238/0001-30), com sede em R. Marfim, 265 — Jaraguá, Uberlândia/MG.
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## Nossa trajetória
+
+De uma ideia em Minas Gerais para um ecossistema que conecta centenas de milhares de pessoas em todo o Brasil.
+
+| Ano | Marco | Resumo |
+|---|---|---|
+| 2021 | Origem | Fundada por Thiago Alexander e Amanda Durante, em Minas Gerais, com o propósito de “enriquecer vidas e impactar o mundo com a sustentabilidade”. |
+| 2023 | Marco histórico | Aquisição de 50% da iGreen, com apostas de grandes do setor e bilhões de reais investidos em capacidade energética. |
+| 2024 | Expansão e Telecom | Mais de 100 mil clientes em dois anos e início da operação iGreen Telecom, com energia, tecnologia e conexão para todo o Brasil. |
+| 2025 | A maior do setor | Mais de 450 mil clientes e expansão real da operação. |
+| 2026 | Expansão internacional | Reconhecimento da CEO Amanda pela Forbes, início da expansão internacional com a iGreen Mobile, novo ecossistema com Conexão Seguros e passagem dos 800 mil clientes. |
+
+## Marcos que abriram caminho
+
+- **Expansão internacional:** com a chegada da iGreen Mobile, a iGreen passou a levar conectividade aos Estados Unidos e abre caminho para atuação global.
+- **Parceria estratégica:** a união entre BP Seguradora e iGreen fortaleceu o ecossistema e conectou grandes marcas para oferecer mais valor aos clientes.
+- **iGreen MOB:** o eletroposto iGreen conecta o cliente a um futuro mais verde, inteligente e sustentável.
+
+## Os números
+
+- +R$ 150 mi de economia para os clientes.
+- +1.000 usinas solares em operação.
+- +40 mil licenciados.
+- +800 mil clientes conectados.
+- +500 colaboradores internos.
+- 3.000 m² de sede própria no Brasil.
+
+## Regulação e transparência
+
+- **ANEEL:** Agência Nacional de Energia Elétrica, responsável pela regulamentação e fiscalização do setor energético brasileiro.
+- **Lei 14.300/2022:** marco legal da geração distribuída, que regulamenta a compensação de energia injetada na rede.
+- **ABGD:** Associação Brasileira de Geração Distribuída, referência do setor de geração distribuída no país.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Seja licenciado](https://economizenaconta.com.br/seja-licenciado/index.md)
+- [Energia por assinatura](https://economizenaconta.com.br/energia-por-assinatura/index.md)
+- [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md)
+- [Site oficial da iGreen](https://www.igreenenergy.com.br/)
+
+---
+
+---
+
+# Seja licenciado: renda recorrente com a iGreen
+
+> Indique, conecte e receba todos os meses. Como licenciado iGreen, você apresenta economia em energia, telefonia e seguros para famílias e empresas e ganha comissão enquanto os clientes continuarem ativos.
+
+**Página:** https://economizenaconta.com.br/seja-licenciado/  
+**Última atualização:** 07/12/2026  
+**Operador do site:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## Como funciona
+
+Todo mundo paga conta de energia. Como licenciado iGreen, você ajuda as pessoas a economizar e recebe comissão recorrente enquanto elas continuarem clientes.
+
+- +800 mil clientes no ecossistema.
+- +R$ 4,2 mi em recorrência já distribuída aos licenciados.
+- +R$ 1 bi em boletos de energia pagos.
+
+Os números são divulgados pela iGreen Energy no plano de negócios oficial.
+
+### Por que funciona
+
+- **Renda recorrente:** cada cliente ativo paga a conta de luz todo mês e você ganha junto, mês após mês.
+- **Um produto que todos pagam:** conta de energia não é opcional; todo lar e empresa consome.
+- **Carteira que cresce:** quanto mais clientes ativos, maior a comissão mensal.
+
+## Simulador de ganhos
+
+O simulador permite montar uma carteira de exemplo com clientes da Conexão Green e ver a comissão recorrente direta de até 4% sobre a conta de luz. Exemplos de contas: casa R$ 350, padaria R$ 4.500, bar ou lanchonete R$ 3.000, escola R$ 10.000, condomínio R$ 20.000, indústria R$ 20.000 e supermercado R$ 30.000.
+
+A simulação é ilustrativa: o percentual integral vale para o licenciado com status PRO no mês e não é promessa nem garantia de ganho. O resultado depende das conexões feitas e de os clientes seguirem ativos.
+
+## Como começar a conectar
+
+1. **A gente conversa:** apresentação do plano de negócios oficial, produtos e regras.
+2. **Você escolhe a licença:** a licença Connect, com todas as conexões do ecossistema.
+3. **Cadastro e treinamento:** cadastro e trilha de primeiros passos na iGreen Academy.
+4. **Você começa a conectar:** com o app iGreen Connect, cadastra clientes e acompanha a recorrência.
+
+## O que o licenciado recebe
+
+- **App iGreen Connect:** cadastro de clientes, acompanhamento de recorrência e rede, e solicitação de saques pelo celular.
+- **Escritório Virtual:** painel para acompanhar clientes, equipe, comissões e treinamentos em tempo real.
+- **Treinamentos e eventos:** aulas ao vivo toda semana para cada conexão, com gravação, além da Live Connect e do Grand Show mensal.
+- **Materiais de apoio:** apresentações, vídeos e peças oficiais para divulgação dentro das regras da marca.
+- **Suporte ao licenciado:** atendimento oficial da iGreen e acompanhamento direto do primeiro cliente.
+- **iGreen Club + iGreen Pay:** clube de descontos para você e seus clientes e conta digital gratuita (plano Basic) para receber, conforme disponibilidade e regras oficiais.
+
+## Plano de carreira
+
+| Nível | Conexões diretas | Pontos | Requisito extra |
+|---|---|---|---|
+| Sênior | 5 | 10.000 | — |
+| Gestor | 10 | 50.000 | — |
+| Executivo | 20 | 150.000 | — |
+| Diretor | 40 | 500.000 | 10 licenciados diretos |
+| Acionista | 80 | 1.000.000 | 15 licenciados diretos |
+| Royal e Embaixador | Topo do plano | — | Royalties Green de até 2,6% sobre a equipe |
+
+## Licença Connect
+
+- **Valor:** R$ 1.997 à vista ou 12x, com renovação anual.
+- **Inclui:** todas as conexões (Green, Livre, Solar, Placas, Telecom, Seguros e Expansão), suporte completo e suporte Telecom 24h para os clientes, Escritório Virtual, treinamentos, materiais e suporte, além de iGreen Club e iGreen Pay (plano Basic) conforme disponibilidade.
+- **Como ativar:** pelo link de ativação da licença no site oficial.
+
+Valores e comissões do plano de negócios oficial da iGreen (outubro/2026), sujeitos às regras em vigor. Os ganhos não são garantidos.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md)
+- [Energia por assinatura](https://economizenaconta.com.br/energia-por-assinatura/index.md)
+- [Página inicial](https://economizenaconta.com.br/index.md)
+
+---
+
+---
+
+# Perguntas frequentes: iGreen Energy
+
+> Dúvidas sobre energia por assinatura, economia na conta de luz, cadastro e o programa de licenciados iGreen.
+
+**Página:** https://economizenaconta.com.br/faq/  
+**Última atualização:** 07/12/2026  
+**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+
+## Sobre o serviço
+
+**O que é a Conexão Green?**  
+É um modelo de energia solar por assinatura. O cliente consome energia limpa gerada em fazendas solares parceiras e injetada diretamente na rede da distribuidora local, com economia na fatura sem instalar nada no imóvel.
+
+**Preciso instalar placas solares ou fazer obras?**  
+Não. Você não gasta com equipamentos, reformas ou alteração na fiação da casa ou empresa.
+
+**Quanto eu consigo economizar na conta de luz?**  
+A economia estimada é de 8% a 20% de desconto direto na fatura mensal de energia, nos primeiros meses, variando conforme distribuidora, consumo e regras vigentes.
+
+**Existe taxa de adesão ou fidelidade?**  
+Não há custo de ativação. O processo é 100% digital, gratuito e sem fidelidade obrigatória.
+
+**A iGreen Energy é confiável?**  
+Sim. A iGreen opera respaldada pela Lei nº 14.300/2022 e fiscalizada pela ANEEL.
+
+**Qual é a área de cobertura?**  
+Atendemos as principais distribuidoras do Brasil. A disponibilidade para o seu CEP é confirmada durante o cadastro.
+
+## Sobre a economia
+
+**Por que recebo 2 boletos ao aderir à Conexão Green?**  
+Você passa a receber o boleto da distribuidora local (taxas obrigatórias, como iluminação pública e impostos) e o boleto da iGreen (a energia injetada pela usina, com desconto estimado). A soma costuma ser menor que o valor anterior, mas varia conforme distribuidora, consumo e regras vigentes.
+
+**Quando começo a ver o desconto na conta?**  
+O prazo para o envio do primeiro boleto iGreen varia entre 60 e 180 dias, conforme a distribuidora. Se o cadastro já estiver ativo e a injeção de energia iniciada, o boleto é emitido no vencimento do próximo ciclo.
+
+**O desconto muda com a bandeira tarifária?**  
+O desconto é fixo sobre a energia injetada, conforme o contrato. As bandeiras tarifárias continuam sendo cobradas pela distribuidora sobre as taxas obrigatórias.
+
+**Posso cadastrar a minha empresa?**  
+Sim. Estabelecimentos comerciais e pequenas empresas podem cortar custos operacionais fixos em até 20% ao mês, sem investimento inicial de capital (CapEx).
+
+## Sobre o cadastro
+
+**O cadastro tem custo?**  
+Nenhum. A adesão é 100% gratuita, sem taxa de entrada, mensalidade ou qualquer valor adiantado.
+
+**Quais documentos preciso?**  
+Para pessoa física, basta a conta de energia atual para simular o desconto e o aceite digital pelo celular. Para empresas, o atendimento orienta a documentação necessária.
+
+**Quanto tempo leva para concluir o cadastro?**  
+O processo é 100% digital e leva poucos minutos: cadastre-se online, envie uma foto da sua conta de luz e faça o aceite digital pelo celular.
+
+**E se eu mudar de endereço?**  
+Basta atualizar seus dados no app. O serviço segue você dentro da mesma área de concessão.
+
+## Para licenciados
+
+**Isso é pirâmide?**  
+A iGreen presta serviços reais (energia, telefonia, seguro e recarga elétrica) a clientes reais, e você ganha sobre o que os seus clientes pagam. Indicar outros licenciados é opcional: dá para construir renda só com a sua carteira.
+
+**Preciso ser licenciado para ganhar indicando?**  
+Não. Para ganhar cashback indicando amigos, basta ser cliente iGreen: cadastre a conta de luz pelo link de autoconexão (grátis) e indique pelo app iGreen Club. A licença é para quem quer atender clientes como negócio, com comissão recorrente. O cashback segue as regras do programa oficial iGreen Club.
+
+**Quanto posso ganhar?**  
+Depende das conexões que você faz e de os clientes seguirem ativos. Não existe renda garantida. Use o simulador de ganhos para ver uma projeção com os percentuais oficiais.
+
+**Preciso recrutar pessoas?**  
+Não. Até Executivo dá para subir só com os pontos da sua carteira. Formar equipe acelera os ganhos e passa a ser exigido a partir de Diretor.
+
+**Preciso ter CNPJ ou ponto comercial?**  
+Não é preciso ponto comercial nem estoque, e você pode começar como pessoa física. Para receber os repasses, a iGreen orienta sobre a emissão de nota fiscal.
+
+**Como funciona a renovação da licença?**  
+A licença vale 365 dias; a renovação tem o mesmo valor, pode ser corrigida pelo IPCA e tem 30 dias de carência para manter os bônus da rede.
+
+## Informações obrigatórias
+
+- A iGreen atua no segmento de geração compartilhada de energia.
+- Não possui vínculo com a concessionária ou distribuidora de energia local.
+- A adesão não se trata de programa governamental ou benefício público.
+- A compensação dos créditos ocorre conforme as regras aplicáveis à geração distribuída.
+- O cliente poderá receber cobranças distintas (boleto da distribuidora + boleto iGreen).
+- Percentuais, prazos e condições constam expressamente do contrato assinado e variam conforme distribuidora, consumo e regras vigentes.
+
+## Links
+
+- [Página inicial](https://economizenaconta.com.br/index.md)
+- [Energia por assinatura](https://economizenaconta.com.br/energia-por-assinatura/index.md)
+- [Seja licenciado](https://economizenaconta.com.br/seja-licenciado/index.md)
+

@@ -1,0 +1,60 @@
+{
+  "name": "Economize até 20% na Conta de Luz | Oportunidades iGreen",
+  "short_name": "iGreen",
+  "description": "Energia solar por assinatura, geração própria, telefonia, seguros e mobilidade elétrica. Site operado por licenciado autorizado iGreen Energy.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#040b16",
+  "theme_color": "#040b16",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Perguntas frequentes",
+      "short_name": "FAQ",
+      "url": "/faq/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Seja licenciado",
+      "short_name": "Licenciado",
+      "url": "/seja-licenciado/",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

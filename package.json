@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "generate:llms": "node scripts/generate-llms-full.mjs",
+    "prebuild": "npm run generate:llms",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check"

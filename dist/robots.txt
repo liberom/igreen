@@ -1,0 +1,13 @@
+# robots.txt — iGreen Energy
+# Site: https://economizenaconta.com.br
+# Atualizado em: 07/12/2026
+#
+# Política: permitir o rastreamento de todo o site público, incluindo
+# indexação em buscadores, uso de conteúdo em respostas de IA e treinamento.
+# Não há rotas privadas nesta instalação estática.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://economizenaconta.com.br/sitemap.xml

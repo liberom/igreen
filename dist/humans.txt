@@ -1,0 +1,29 @@
+/* EQUIPE */
+Site: Economize até 20% na Conta de Luz | Oportunidades iGreen
+Endereço do site: https://economizenaconta.com.br
+Operador: Vinicius Libero Moreira
+Função: Licenciado Autorizado iGreen Energy (ID 197608)
+Empresa: Villa Representações Ltda.
+CNPJ: 64.250.012/0001-57
+Contato comercial: https://wa.me/553192012846
+Política de privacidade: https://www.igreenenergy.com.br/politica-de-privacidade
+
+/* AGRADECIMENTOS */
+Agradecemos a iGreen Energy, às distribuidoras atendidas, aos colaboradores,
+clientes e licenciados que tornam este ecossistema possível.
+
+/* FERRAMENTAS */
+Construído com Astro 5 (SSG estático) e hospedado no GitHub Pages.
+Imagens e ícones: marca iGreen Energy.
+
+/* ORIGEM */
+Este site é operado por um licenciado autorizado da iGreen Energy e não é
+um site oficial da empresa. O licenciado não é funcionário da iGreen Energy.
+O conteúdo tem finalidade informativa e de divulgação do modelo de geração
+compartilhada. Este site não realiza coleta de dados de clientes.
+
+/* NAVEGADORES */
+Recomenda-se um navegador atualizado com suporte a JavaScript e CSS moderno.
+
+/* ATUALIZADO */
+2026-12-07

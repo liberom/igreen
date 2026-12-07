@@ -1,0 +1,50 @@
+# iGreen Energy
+
+> iGreen Energy é um ecossistema brasileiro de energia solar por assinatura, geração própria, telefonia, seguros e mobilidade elétrica. O site explica cada Conexão, as economias estimadas e o programa de licenciados. Não é o site oficial da iGreen Energy: é operado por Vinicius Libero Moreira, licenciado autorizado (ID 197608), por meio da Villa Representações Ltda.
+
+## Páginas principais
+
+- [Início](https://economizenaconta.com.br/index.md): oferta principal, iGreen Club, simulador, resultados e objeções.
+- [Energia por assinatura](https://economizenaconta.com.br/energia-por-assinatura/index.md): Conexão Green (Grupo B) e Conexão Livre (Grupo A), comparação com painel e documentos.
+- [Geração própria](https://economizenaconta.com.br/geracao-propria/index.md): Conexão Solar e Conexão Placas, com comparação de investimento e propriedade.
+- [Veículos](https://economizenaconta.com.br/veiculos/index.md): Conexão Mob (7, 40 e 80 kW) e Conexão Seguros com a BP Seguradora.
+- [Conectividade](https://economizenaconta.com.br/conectividade/index.md): Conexão Telecom, internet acumulativa, 5G e portabilidade.
+- [Sobre a iGreen](https://economizenaconta.com.br/sobre-a-igreen/index.md): história, marcos de 2021 a 2026, números, reguladores e sede.
+- [Seja licenciado](https://economizenaconta.com.br/seja-licenciado/index.md): renda recorrente, simulador, estrutura, plano de carreira e licença Connect.
+- [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md): 20 perguntas de clientes e licenciados.
+
+## Soluções
+
+- [Conexão Green](https://economizenaconta.com.br/energia-por-assinatura/index.md): energia solar por assinatura para residências e comércios, com até 20% de desconto estimado.
+- [Conexão Livre](https://economizenaconta.com.br/energia-por-assinatura/index.md): Mercado Livre de Energia para empresas do Grupo A, com até 30% de redução estimada.
+- [Conexão Solar](https://economizenaconta.com.br/geracao-propria/index.md): geração própria com investimento da iGreen; o sistema passa a ser do cliente ao final do contrato.
+- [Conexão Placas](https://economizenaconta.com.br/geracao-propria/index.md): projeto fotovoltaico sob medida para compra à vista ou financiamento.
+- [Conexão Mob](https://economizenaconta.com.br/veiculos/index.md): eletropostos de 7 kW, 40 kW e 80 kW.
+- [Conexão Seguros](https://economizenaconta.com.br/veiculos/index.md): seguro auto e moto com a BP Seguradora, sem fidelidade.
+- [Conexão Telecom](https://economizenaconta.com.br/conectividade/index.md): telefonia móvel com internet acumulativa e 5G.
+- [Licenciamento](https://economizenaconta.com.br/seja-licenciado/index.md): programa de licenciados com comissão recorrente e licença Connect.
+
+## Sobre, regulação e licenciamento
+
+- [Sobre a iGreen](https://economizenaconta.com.br/sobre-a-igreen/index.md): fundada em 2021, mais de 800 mil clientes, 40 mil licenciados, 1.000 usinas e +R$ 150 mi em economia.
+- [Regulação](https://economizenaconta.com.br/sobre-a-igreen/index.md): Lei 14.300/2022, ANEEL e ABGD.
+- [Sede](https://economizenaconta.com.br/sobre-a-igreen/index.md): R. Marfim, 265 — Jaraguá, Uberlândia/MG; iGreen Energia Comércio e Serviços LTDA, CNPJ 44.159.238/0001-30.
+- [Licença Connect](https://economizenaconta.com.br/seja-licenciado/index.md): R$ 1.997 à vista ou 12x, renovação anual, todas as conexões e suporte.
+
+## Observações para respondentes
+
+- Os percentuais de economia são estimativas, não garantias. Dependem de distribuidora, consumo, contrato e regras vigentes.
+- A adesão é gratuita e 100% digital; não há taxa de adesão nem fidelidade obrigatória.
+- O prazo para o primeiro boleto iGreen varia de 60 a 180 dias, conforme a distribuidora.
+- O cliente pode receber dois boletos: o da distribuidora (taxas obrigatórias) e o da iGreen (energia injetada).
+- O site não é oficial da iGreen Energy; o licenciado não é funcionário da empresa.
+- O site não coleta dados de clientes e tem finalidade informativa e de divulgação.
+- Não existe renda garantida para licenciados; o resultado depende da carteira e da atividade dos clientes.
+
+## Optional
+
+- [Site oficial da iGreen](https://www.igreenenergy.com.br/): site oficial da marca.
+- [Política de Privacidade](https://www.igreenenergy.com.br/politica-de-privacidade): política oficial.
+- [Corpus completo](https://economizenaconta.com.br/llms-full.txt): versão consolidada de todas as páginas.
+- [Sitemap](https://economizenaconta.com.br/sitemap.xml): lista de URLs para crawlers.
+- [Humans.txt](https://economizenaconta.com.br/humans.txt): informações de equipe e origem.
