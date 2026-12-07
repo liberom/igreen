@@ -9,6 +9,13 @@
 
 > **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
 
+## Avaliações
+
+- **Google:** 4.8/5 (⭐⭐⭐⭐⭐) — [ver avaliações no Google](https://maps.app.goo.gl/TrsqVA9WXZrbNtQi8)
+- **Reclame Aqui:** 8.2/10 (👍👍) — [ver avaliações no Reclame Aqui](https://www.reclameaqui.com.br/empresa/igreen-energy)
+
+As avaliações são públicas e podem mudar com o tempo; confira a plataforma para a versão atualizada.
+
 ## Nossa trajetória
 
 De uma ideia em Minas Gerais para um ecossistema que conecta centenas de milhares de pessoas em todo o Brasil.

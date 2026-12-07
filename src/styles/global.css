@@ -700,6 +700,125 @@ button {
   color: var(--ink-dark-2);
 }
 
+/* ---------- avaliações ---------- */
+
+.reviews-grid {
+  align-items: stretch;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 2.8vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-line);
+  box-shadow: var(--shadow);
+}
+
+.review-card:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.review-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.review-card__platform {
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.review-card__score {
+  color: var(--ink);
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.review-card__score span {
+  color: var(--ink-2);
+  font-size: 0.52em;
+  letter-spacing: 0;
+}
+
+.review-card__marks {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.review-card__stars,
+.review-card__thumbs {
+  color: var(--brand-strong);
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.review-card__stars {
+  color: #f5a623;
+}
+
+.review-card__caption {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.review-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--brand-strong);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.review-card__cta span {
+  transition: transform .18s ease;
+}
+
+.review-card:hover .review-card__cta span {
+  transform: translateX(3px);
+}
+
+.review-note {
+  max-width: 760px;
+  margin: 16px auto 0;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+#avaliacoes {
+  scroll-margin-top: 112px;
+}
+
 /* ---------- linha do tempo (sobre a iGreen) ---------- */
 
 .timeline {
