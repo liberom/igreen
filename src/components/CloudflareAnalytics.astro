@@ -1,0 +1,13 @@
+---
+// Cloudflare Web Analytics: tag sem cookie, sem localStorage e sem
+// identificadores persistentes. Sem token configurado, não emite nada.
+const token = (import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN ?? '').trim();
+---
+
+{token && (
+  <script
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token })}
+  />
+)}

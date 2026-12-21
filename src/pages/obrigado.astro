@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const whatsapp =
+  'https://wa.me/552173040623?text=' +
+  encodeURIComponent(
+    'Olá! Preenchi o formulário sobre energia por assinatura e gostaria de saber os próximos passos.',
+  );
+---
+
+<BaseLayout
+  title="Obrigado pelo seu interesse!"
+  description="Confira os próximos passos após o interesse em energia por assinatura."
+  robots="noindex, follow"
+  minimal
+  schema={false}
+  showConsent={false}
+  showMetaPixel={false}
+  showAnalytics={false}
+>
+  <section class="thank-you">
+    <div class="wrap">
+      <div class="thank-you__card">
+        <p class="kicker">Próximos passos</p>
+        <h1>Obrigado pelo seu interesse!</h1>
+        <p class="thank-you__lead">
+          Obrigado pelo interesse em energia por assinatura. Para saber os
+          próximos passos, fale com a equipe pelo WhatsApp.
+        </p>
+
+        <h2>O que acontece agora?</h2>
+        <ol>
+          <li>
+            O WhatsApp já está com a mensagem pronta para você enviar. Você pode
+            editar ou acrescentar informações antes de enviar.
+          </li>
+          <li>
+            A equipe vai esclarecer os dados necessários e as condições comerciais
+            disponíveis para o seu caso.
+          </li>
+          <li>
+            O contrato e o boleto, quando aplicável, são tratados diretamente
+            pela iGreen Energia Comércio e Serviços LTDA.
+          </li>
+        </ol>
+
+        <p class="thank-you__note">
+          Esta página não confirma recebimento em visita direta e não substitui o
+          contrato ou as condições comerciais. As informações do site são
+          estimativas e podem variar.
+        </p>
+
+        <div class="thank-you__actions">
+          <a class="btn btn--primary" href={whatsapp} target="_blank" rel="noopener noreferrer">
+            Falar no WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="/energia-por-assinatura/">
+            Ver energia por assinatura
+          </a>
+        </div>
+
+        <div class="thank-you__disclaimer">
+          <p>
+            Este site não é oficial da iGreen Energy e não é a distribuidora
+            local. Vinicius Libero Moreira é Licenciado Autorizado iGreen Energy
+            (ID 197608), por meio de Villa Representações Ltda. — CNPJ
+            64.250.012/0001-57. A iGreen Energia Comércio e Serviços LTDA, CNPJ
+            44.159.238/0001-30, tem a matriz em R. Marfim, 265 — Jaraguá,
+            Uberlândia/MG, 38413-072. Este site não é empregador da iGreen e não
+            se compromete com programas oficiais do governo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

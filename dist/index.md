@@ -3,10 +3,10 @@
 > iGreen Energy é um ecossistema brasileiro de energia solar por assinatura, geração própria, telefonia, seguros e mobilidade elétrica. Esta página apresenta a oferta principal: desconto na fatura de luz sem instalar placas, sem obras e sem taxa de adesão, além do iGreen Club e do simulador de economia.
 
 **Página:** https://economizenaconta.com.br/  
-**Última atualização:** 07/12/2026  
+**Última atualização:** 21/12/2026  
 **Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
 
-> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. O site não tem formulário próprio; dados podem chegar por Leads do Meta, WhatsApp e Cloudflare Web Analytics, conforme a política de privacidade.
 
 ## O problema
 

@@ -1,0 +1,54 @@
+---
+// Meta Pixel: só carrega depois de consentimento de marketing e apenas em páginas
+// sem coleta adicional. Sem ID válido, o componente não insere nada.
+---
+
+<script>
+  const pixelId = import.meta.env.PUBLIC_META_PIXEL_ID?.trim() ?? '';
+  const isValidPixelId = /^\d{10,20}$/.test(pixelId);
+  const KEY = 'econimizinaconta-consent-v1';
+  const VERSION = 1;
+  const w = window as Window & {
+    __metaPixelLoaded?: boolean;
+    fbq?: (...args: unknown[]) => void;
+  };
+
+  function hasMarketingConsent() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return false;
+      const data = JSON.parse(raw) as { version?: number; marketing?: boolean };
+      return data.version === VERSION && data.marketing === true;
+    } catch {
+      return false;
+    }
+  }
+
+  function loadPixel() {
+    if (!isValidPixelId || !hasMarketingConsent() || w.__metaPixelLoaded) return;
+    w.__metaPixelLoaded = true;
+
+    const snippet = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!n;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', ${JSON.stringify(pixelId)}); fbq('track', 'PageView');`;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.textContent = snippet;
+    document.head.appendChild(script);
+  }
+
+  window.addEventListener('consent-change', (event) => {
+    const detail = (event as CustomEvent<{ analytics?: boolean; marketing?: boolean }>).detail;
+    if (!detail?.marketing) {
+      if (w.fbq) window.location.reload();
+      return;
+    }
+    loadPixel();
+  });
+
+  loadPixel();
+</script>

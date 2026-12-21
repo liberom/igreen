@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Obrigado pelo seu interesse!"
+  description="Conheça as opções de energia por assinatura e os próximos passos."
+  robots="noindex, follow"
+  minimal
+  schema={false}
+  showConsent={false}
+  showMetaPixel={false}
+  showAnalytics={false}
+>
+  <section class="thank-you">
+    <div class="wrap">
+      <div class="thank-you__card">
+        <p class="kicker">Próximos passos</p>
+        <h1>Obrigado pelo seu interesse!</h1>
+        <p class="thank-you__lead">
+          Obrigado pelo seu interesse! Para entender as opções de energia por
+          assinatura, acesse a página de energia.
+        </p>
+
+        <h2>O que fazer agora?</h2>
+        <ol>
+          <li>
+            Acesse a página de energia para ver os modelos, os benefícios e as
+            informações de contratação.
+          </li>
+          <li>
+            Leia as condições aplicáveis e, se tiver dúvidas, use o canal de
+            atendimento indicado na página.
+          </li>
+          <li>
+            A triagem, se houver, é preliminar e não confirma aprovação, contrato
+            ou condições comerciais.
+          </li>
+        </ol>
+
+        <p class="thank-you__note">
+          Esta página não é um comprovante de envio e não confirma recebimento de
+          dados. As informações do site são estimativas e podem variar.
+        </p>
+
+        <div class="thank-you__actions">
+          <a class="btn btn--primary" href="/energia-por-assinatura/">
+            Ver energia por assinatura
+          </a>
+          <a class="btn btn--ghost" href="/faq/">Perguntas frequentes</a>
+        </div>
+
+        <div class="thank-you__disclaimer">
+          <p>
+            Este site não é oficial da iGreen Energy e não é a distribuidora
+            local. Vinicius Libero Moreira é Licenciado Autorizado iGreen Energy
+            (ID 197608), por meio de Villa Representações Ltda. — CNPJ
+            64.250.012/0001-57. A iGreen Energia Comércio e Serviços LTDA, CNPJ
+            44.159.238/0001-30, tem a matriz em R. Marfim, 265 — Jaraguá,
+            Uberlândia/MG, 38413-072. Este site não é empregador da iGreen e não
+            se compromete com programas oficiais do governo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

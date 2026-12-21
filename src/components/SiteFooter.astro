@@ -1,12 +1,13 @@
 ---
-import { navLinks, licensee, company, contact } from '../data/site';
+import { navLinks, contact } from '../data/site';
 const year = new Date().getFullYear();
 
 interface Props {
   base?: string;
+  showCookieSettings?: boolean;
 }
 
-const { base = '' } = Astro.props;
+const { base = '', showCookieSettings = true } = Astro.props;
 const normalizedBase = base.replace(/\/?$/, '/');
 
 // Your company data
@@ -57,8 +58,14 @@ const myCompany = {
         <h3>Institucional</h3>
         <ul>
           <li><a href="https://www.igreenenergy.com.br/" target="_blank" rel="noopener">Site oficial iGreen</a></li>
-          <li><a href="https://www.igreenenergy.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a></li>
+          <li><a href={`${normalizedBase}politica-de-privacidade`}>Política de Privacidade do site</a></li>
+          <li><a href="https://www.igreenenergy.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade da iGreen</a></li>
         </ul>
+        {showCookieSettings && (
+          <button type="button" class="footer-link-button" data-cookie-settings>
+            Preferências de cookies
+          </button>
+        )}
       </div>
     </div>
 
@@ -67,8 +74,10 @@ const myCompany = {
       <span>
         Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608). 
         Este site não é um site oficial da iGreen Energy, e o licenciado não é funcionário da empresa.
-        Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa 
-        e de divulgação do modelo de geração compartilhada. A iGreen Energy não possui vínculo com a 
+        Este site tem finalidade informativa e de divulgação do modelo de geração compartilhada.
+        O tratamento de dados, cookies e eventual rastreamento está descrito na Política de
+        Privacidade do site, que está em versão de trabalho até a confirmação das informações
+        necessárias. A iGreen Energy não possui vínculo com a 
         concessionária ou distribuidora de energia local, e a adesão não constitui programa governamental 
         ou benefício público. Eventuais cobranças distintas seguem o modelo operacional e contratual, e 
         os percentuais estimados, regras de cancelamento e demais condições constam expressamente do 

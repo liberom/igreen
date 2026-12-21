@@ -1,0 +1,43 @@
+---
+interface Props {
+  base?: string;
+}
+
+const { base = '' } = Astro.props;
+const privacy = `${base}politica-de-privacidade`;
+const officialPrivacy = 'https://www.igreenenergy.com.br/politica-de-privacidade';
+const officialSite = 'https://www.igreenenergy.com.br/';
+---
+
+<footer class="thank-you-footer">
+  <div class="wrap thank-you-footer__inner">
+    <div>
+      <p class="thank-you-footer__brand">
+        <img src="/assets/iGreen_Verde_Claro.png" alt="iGreen Energy" />
+        <span>Licenciado Autorizado iGreen Energy — ID 197608</span>
+      </p>
+      <p>
+        Vinicius Libero Moreira, por meio de Villa Representações Ltda. —
+        CNPJ 64.250.012/0001-57. Este site não é oficial da iGreen Energy e não
+        tem vínculo de distribuidor com a empresa.
+      </p>
+    </div>
+
+    <nav aria-label="Institucional">
+      <h3>Institucional</h3>
+      <ul>
+        <li><a href={privacy}>Política de Privacidade do site</a></li>
+        <li><a href={officialPrivacy} target="_blank" rel="noopener noreferrer">Política de Privacidade da iGreen</a></li>
+        <li><a href={officialSite} target="_blank" rel="noopener noreferrer">Site oficial iGreen</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap thank-you-footer__legal">
+    <p>
+      © 2026 Villa Representações Ltda. Todos os direitos reservados.
+      O tratamento de dados e tecnologias de cookies está descrito na Política de
+      Privacidade do site.
+    </p>
+  </div>
+</footer>

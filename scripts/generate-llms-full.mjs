@@ -10,15 +10,16 @@ const pages = [
   'sobre-a-igreen/index.md',
   'seja-licenciado/index.md',
   'faq/index.md',
+  'politica-de-privacidade/index.md',
 ];
 
 const header = `# iGreen Energy — Corpus completo para LLMs
 
-> Corpus consolidado em Markdown das oito páginas do site iGreen Energy. Versão: 07/12/2026.
+> Corpus consolidado em Markdown das nove páginas do site iGreen Energy. Versão: 21/12/2026.
 >
 > Operador: Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
 >
-> Este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+> Este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. O site não tem formulário próprio; dados podem chegar por Leads do Meta, WhatsApp e Cloudflare Web Analytics, conforme a política de privacidade.
 `;
 
 const sections = await Promise.all(

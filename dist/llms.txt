@@ -29,6 +29,7 @@
 - [Sobre a iGreen](https://economizenaconta.com.br/sobre-a-igreen/index.md): fundada em 2021, mais de 800 mil clientes, 40 mil licenciados, 1.000 usinas e +R$ 150 mi em economia.
 - [Regulação](https://economizenaconta.com.br/sobre-a-igreen/index.md): Lei 14.300/2022, ANEEL e ABGD.
 - [Sede](https://economizenaconta.com.br/sobre-a-igreen/index.md): R. Marfim, 265 — Jaraguá, Uberlândia/MG; iGreen Energia Comércio e Serviços LTDA, CNPJ 44.159.238/0001-30.
+- [Política de privacidade](https://economizenaconta.com.br/politica-de-privacidade/index.md): controladora Villa Representações Ltda., dados de Leads do Meta e WhatsApp, foto da conta de luz, retenção, direitos e Cloudflare Web Analytics.
 - [Licença Connect](https://economizenaconta.com.br/seja-licenciado/index.md): R$ 1.997 à vista ou 12x, renovação anual, todas as conexões e suporte.
 
 ## Observações para respondentes
@@ -38,7 +39,7 @@
 - O prazo para o primeiro boleto iGreen varia de 60 a 180 dias, conforme a distribuidora.
 - O cliente pode receber dois boletos: o da distribuidora (taxas obrigatórias) e o da iGreen (energia injetada).
 - O site não é oficial da iGreen Energy; o licenciado não é funcionário da empresa.
-- O site não coleta dados de clientes e tem finalidade informativa e de divulgação.
+- O site não tem formulário próprio; dados podem chegar por Leads do Meta, WhatsApp e Cloudflare Web Analytics, conforme a política final.
 - Não existe renda garantida para licenciados; o resultado depende da carteira e da atividade dos clientes.
 
 ## Optional

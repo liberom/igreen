@@ -1,0 +1,205 @@
+---
+// Consentimento de cookies. Não carrega nenhum script de rastreamento.
+// O Meta Pixel é carregado apenas por MetaPixel.astro após consentimento de marketing.
+---
+
+<div class="consent-banner" data-consent-banner hidden>
+  <div class="wrap consent-banner__inner">
+    <div class="consent-banner__text">
+      <p class="consent-banner__title">Preferências de cookies</p>
+      <p>
+        Usamos cookies essenciais para o site funcionar. Analytics e marketing só
+        são ativados se você consentir. Você pode alterar isso a qualquer momento.
+      </p>
+    </div>
+    <div class="consent-banner__actions">
+      <button type="button" class="btn btn--ghost btn--sm" data-consent-reject>
+        Rejeitar não essenciais
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent-config>
+        Configurar
+      </button>
+      <button type="button" class="btn btn--primary btn--sm" data-consent-accept>
+        Aceitar todos
+      </button>
+    </div>
+  </div>
+</div>
+
+<dialog class="cookie-dialog" data-cookie-dialog aria-labelledby="cookie-dialog-title">
+  <form method="dialog" class="cookie-dialog__inner">
+    <div class="cookie-dialog__head">
+      <h2 id="cookie-dialog-title">Preferências de cookies</h2>
+      <button type="button" class="cookie-dialog__close" data-cookie-close aria-label="Fechar preferências de cookies">
+        ×
+      </button>
+    </div>
+
+    <p class="cookie-dialog__intro">
+      Os cookies essenciais são necessários para o funcionamento do site e sempre
+      estão ativos. As demais categorias ficam desativadas até você escolher.
+    </p>
+
+    <div class="cookie-row">
+      <div>
+        <h3>Necessários</h3>
+        <p>Segurança, funcionamento do site e armazenamento da sua preferência.</p>
+      </div>
+      <span class="cookie-badge">Sempre ativos</span>
+    </div>
+
+    <div class="cookie-row">
+      <div>
+        <h3>Analytics</h3>
+        <p>Me ajudam a entender o uso do site, apenas se você autorizar.</p>
+      </div>
+      <label class="cookie-switch">
+        <input type="checkbox" data-cookie-analytics />
+        <span>Ativar</span>
+      </label>
+    </div>
+
+    <div class="cookie-row">
+      <div>
+        <h3>Marketing</h3>
+        <p>Permite medição de campanhas e publicação de anúncios, apenas se você autorizar.</p>
+      </div>
+      <label class="cookie-switch">
+        <input type="checkbox" data-cookie-marketing />
+        <span>Ativar</span>
+      </label>
+    </div>
+
+    <div class="cookie-dialog__actions">
+      <button type="button" class="btn btn--ghost" data-cookie-reject>
+        Rejeitar não essenciais
+      </button>
+      <button type="button" class="btn btn--primary" data-cookie-save>
+        Salvar preferências
+      </button>
+    </div>
+
+    <p class="cookie-dialog__footer">
+      Leia a <a href="/politica-de-privacidade/">Política de Privacidade</a> para
+      saber como os dados são tratados. Recusar cookies não essenciais não impede
+      a navegação nem o atendimento.
+    </p>
+  </form>
+</dialog>
+
+<script>
+  const KEY = 'econimizinaconta-consent-v1';
+  const VERSION = 1;
+
+  const banner = document.querySelector('[data-consent-banner]') as HTMLDivElement | null;
+  const dialog = document.querySelector('[data-cookie-dialog]') as HTMLDialogElement | null;
+  const analyticsBox = document.querySelector('[data-cookie-analytics]') as HTMLInputElement | null;
+  const marketingBox = document.querySelector('[data-cookie-marketing]') as HTMLInputElement | null;
+
+  type Consent = { analytics: boolean; marketing: boolean };
+
+  function readConsent(): Consent | null {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw) as Partial<Consent> & { version?: number };
+      if (data.version !== VERSION) return null;
+      return {
+        analytics: data.analytics === true,
+        marketing: data.marketing === true,
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function writeConsent(consent: Consent) {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        version: VERSION,
+        analytics: consent.analytics,
+        marketing: consent.marketing,
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+  }
+
+  function applyConsent(consent: Consent) {
+    if (analyticsBox) analyticsBox.checked = consent.analytics;
+    if (marketingBox) marketingBox.checked = consent.marketing;
+  }
+
+  function showBanner() {
+    banner?.removeAttribute('hidden');
+    document.body.classList.add('has-consent-banner');
+  }
+
+  function hideBanner() {
+    banner?.setAttribute('hidden', '');
+    document.body.classList.remove('has-consent-banner');
+  }
+
+  function emitConsent(consent: Consent) {
+    window.dispatchEvent(new CustomEvent('consent-change', { detail: consent }));
+  }
+
+  function saveAndHide(consent: Consent) {
+    writeConsent(consent);
+    applyConsent(consent);
+    hideBanner();
+    emitConsent(consent);
+  }
+
+  function openDialog() {
+    if (!dialog) return;
+    applyConsent(readConsent() ?? { analytics: false, marketing: false });
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  }
+
+  if (banner) {
+    const initial = readConsent();
+    if (initial) {
+      applyConsent(initial);
+      hideBanner();
+    } else {
+      showBanner();
+    }
+  }
+
+  document.querySelector('[data-consent-accept]')?.addEventListener('click', () => {
+    saveAndHide({ analytics: true, marketing: true });
+  });
+
+  document.querySelector('[data-consent-reject]')?.addEventListener('click', () => {
+    saveAndHide({ analytics: false, marketing: false });
+  });
+
+  document.querySelector('[data-consent-config]')?.addEventListener('click', openDialog);
+
+  document.querySelectorAll('[data-cookie-settings]').forEach((element) => {
+    element.addEventListener('click', openDialog);
+  });
+
+  document.querySelector('[data-cookie-save]')?.addEventListener('click', () => {
+    saveAndHide({
+      analytics: analyticsBox?.checked === true,
+      marketing: marketingBox?.checked === true,
+    });
+    dialog?.close();
+  });
+
+  document.querySelector('[data-cookie-reject]')?.addEventListener('click', () => {
+    saveAndHide({ analytics: false, marketing: false });
+    dialog?.close();
+  });
+
+  document.querySelector('[data-cookie-close]')?.addEventListener('click', () => {
+    dialog?.close();
+  });
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

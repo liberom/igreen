@@ -2,15 +2,37 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import MetaPixel from '../components/MetaPixel.astro';
+import CloudflareAnalytics from '../components/CloudflareAnalytics.astro';
+import ThankYouHeader from '../components/ThankYouHeader.astro';
+import ThankYouFooter from '../components/ThankYouFooter.astro';
 
 interface Props {
   title: string;
   description?: string;
   pageSchema?: object;
   breadcrumbs?: Array<{ name: string; href: string }>;
-}
+  robots?: string;
+  minimal?: boolean;
+  showConsent?: boolean;
+    showMetaPixel?: boolean;
+    showAnalytics?: boolean;
+    schema?: boolean;
+  }
 
-const { title, description, pageSchema, breadcrumbs } = Astro.props;
+  const {
+    title,
+    description,
+    pageSchema,
+    breadcrumbs,
+    robots = 'index, follow, max-image-preview:large',
+    minimal = false,
+    showConsent = true,
+        showMetaPixel = true,
+        showAnalytics = true,
+        schema = true,
+  } = Astro.props;
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const site = Astro.site?.href ?? 'https://economizenaconta.com.br/';
@@ -142,12 +164,12 @@ const website = {
   }
 };
 
-const schema = [org, website];
+const baseSchema = [org, website];
 // Merge page-specific schema if provided
-const finalSchema = pageSchema ? [...schema, pageSchema] : schema;
+const finalSchema = schema ? (pageSchema ? [...baseSchema, pageSchema] : baseSchema) : [];
 
 // Generate BreadcrumbList schema if breadcrumbs provided
-if (breadcrumbs && breadcrumbs.length > 0) {
+if (breadcrumbs && breadcrumbs.length > 0 && finalSchema.length > 0) {
   const absolute = (href: string) => {
       if (href.startsWith("http")) return href;
       const url = new URL(href, `${origin}/`);
@@ -175,7 +197,7 @@ if (breadcrumbs && breadcrumbs.length > 0) {
     <meta name="theme-color" content="#040b16" />
     <meta name="color-scheme" content="dark, light" />
     <title>{title}</title>
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={robots} />
         <meta name="description" content={siteDescription} />
         <meta name="keywords" content="Energia, Solar, Barata, Telefonia, Seguros, Trabalho, Renda, Empreenda" />
         <link rel="canonical" href={canonicalUrl} />
@@ -199,14 +221,29 @@ if (breadcrumbs && breadcrumbs.length > 0) {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={siteDescription} />
         <meta name="twitter:image" content={logoUrl} />
-    <script type="application/ld+json" set:html={JSON.stringify(finalSchema)} />
-  </head>
-  <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <SiteHeader currentPath={path} base={base} />
-    <main id="conteudo">
-      <slot />
-    </main>
-    <SiteFooter base={base} />
-  </body>
+    {finalSchema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(finalSchema)} />}
+      </head>
+      <body>
+        <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+        {minimal ? (
+          <>
+            <ThankYouHeader base={base} />
+            <main id="conteudo">
+              <slot />
+            </main>
+            <ThankYouFooter base={base} />
+          </>
+        ) : (
+          <>
+            <SiteHeader currentPath={path} base={base} />
+            <main id="conteudo">
+              <slot />
+            </main>
+            <SiteFooter base={base} showCookieSettings={showConsent} />
+          </>
+        )}
+        {showConsent && <CookieConsent />}
+                {showMetaPixel && <MetaPixel />}
+                {showAnalytics && <CloudflareAnalytics />}
+      </body>
 </html>

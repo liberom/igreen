@@ -1,0 +1,17 @@
+---
+interface Props {
+  base?: string;
+}
+
+const { base = '' } = Astro.props;
+const home = `${base}`;
+---
+
+<header class="thank-you-header">
+  <div class="wrap thank-you-header__inner">
+    <a class="brand brand--dark" href={home} aria-label="Ir para a página inicial">
+      <img class="brand__logo" src="/assets/iGreen_Verde_Claro.png" alt="iGreen Energy" />
+    </a>
+    <a class="btn btn--ghost btn--sm" href={home}>Voltar ao início</a>
+  </div>
+</header>

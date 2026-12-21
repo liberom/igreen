@@ -3,10 +3,10 @@
 > Para quem quer os painéis físicos no imóvel, a iGreen oferece duas modalidades: Conexão Solar, em que a iGreen investe e o sistema se torna do cliente ao final do contrato, e Conexão Placas, com projetos de engenharia para compra.
 
 **Página:** https://economizenaconta.com.br/geracao-propria/  
-**Última atualização:** 07/12/2026  
+**Última atualização:** 21/12/2026  
 **Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
 
-> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. O site não tem formulário próprio; dados podem chegar por Leads do Meta, WhatsApp e Cloudflare Web Analytics, conforme a política de privacidade.
 
 ## Conexão Solar: sua usina sem investimento
 

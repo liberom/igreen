@@ -1,6 +1,6 @@
 # robots.txt — iGreen Energy
 # Site: https://economizenaconta.com.br
-# Atualizado em: 07/12/2026
+# Atualizado em: 21/12/2026
 #
 # Política: permitir o rastreamento de todo o site público, incluindo
 # indexação em buscadores, uso de conteúdo em respostas de IA e treinamento.

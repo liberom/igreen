@@ -3,11 +3,11 @@
 > A maior plataforma de soluções sustentáveis do Brasil. A iGreen integra energia, seguro, telefonia, tecnologia e empreendedorismo para transformar e enriquecer a vida das pessoas.
 
 **Página:** https://economizenaconta.com.br/sobre-a-igreen/  
-**Última atualização:** 07/12/2026  
+**Última atualização:** 21/12/2026  
 **Operador do site:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).  
 **Empresa citada:** iGreen Energia Comércio e Serviços LTDA (CNPJ 44.159.238/0001-30), com sede em R. Marfim, 265 — Jaraguá, Uberlândia/MG.
 
-> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. Este site não realiza coleta de dados de clientes e tem finalidade exclusivamente informativa e de divulgação do modelo de geração compartilhada.
+> **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. O site não tem formulário próprio; dados podem chegar por Leads do Meta, WhatsApp e Cloudflare Web Analytics, conforme a política de privacidade.
 
 ## Avaliações
 
