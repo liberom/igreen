@@ -1,0 +1,440 @@
+---
+import { links, parceriasRoutes } from '../data/site';
+import {
+  SIM_DISCOUNTS,
+  DEFAULT_DISCOUNT,
+  DEFAULT_ELIGIBLE_BASE,
+  DEFAULT_KWH,
+  DEFAULT_TARIFF,
+  DEFAULT_MONTHS,
+} from '../lib/savings';
+
+const uid = (name: string) => `simc-${name}`;
+const monthsOptions = Array.from({ length: 12 }, (_, index) => index + 1);
+---
+
+<div
+  class="simulator sim-collective"
+  data-simulador-coletivo
+  data-default-members="1000"
+  data-default-adherence="10"
+  data-default-base={DEFAULT_ELIGIBLE_BASE}
+  data-default-discount={DEFAULT_DISCOUNT}
+  data-default-kwh={DEFAULT_KWH}
+  data-default-tariff={DEFAULT_TARIFF}
+  data-default-months={DEFAULT_MONTHS}
+>
+  <form class="simulator__fields" data-sim-form novalidate>
+    <div class="simulator__field">
+      <label for={uid('members')}>Número de membros ou unidades potenciais</label>
+      <div class="simulator__inputwrap simulator__inputwrap--noprefix">
+        <input
+          id={uid('members')}
+          data-input="members"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          value="1000"
+          aria-describedby={uid('members-hint')}
+        />
+      </div>
+      <p class="simulator__hint" id={uid('members-hint')}>
+        Tamanho da base da instituição. Nem todos serão elegíveis; cada unidade é analisada
+        individualmente.
+      </p>
+    </div>
+
+    <div class="simulator__field">
+      <label for={uid('adherence')}>Taxa de adesão hipotética (%)</label>
+      <div class="simulator__inputwrap simulator__inputwrap--noprefix">
+        <input
+          id={uid('adherence')}
+          data-input="adherence"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value="10"
+        />
+      </div>
+      <p class="simulator__hint">Percentual de membros que, no cenário, adeririam ao benefício.</p>
+    </div>
+
+    <fieldset class="sim-modes">
+      <legend>Calcular a base em</legend>
+      <label class="sim-mode">
+        <input type="radio" name={uid('mode')} value="brl" checked data-mode-input />
+        <span>Reais (R$)</span>
+      </label>
+      <label class="sim-mode">
+        <input type="radio" name={uid('mode')} value="kwh" data-mode-input />
+        <span>kWh</span>
+      </label>
+    </fieldset>
+
+    <div class="simulator__field" data-panel="brl">
+      <label for={uid('base')}>Base elegível média por mês, por unidade (R$)</label>
+      <div class="simulator__inputwrap">
+        <span class="simulator__prefix" aria-hidden="true">R$</span>
+        <input
+          id={uid('base')}
+          data-input="base"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value={DEFAULT_ELIGIBLE_BASE}
+          aria-describedby={uid('base-hint')}
+        />
+      </div>
+      <p class="simulator__hint" id={uid('base-hint')}>
+        Valor médio mensal sobre o qual o desconto poderá incidir. Nem todos os componentes
+        da fatura são necessariamente elegíveis.
+      </p>
+    </div>
+
+    <div class="simulator__field" data-panel="kwh" hidden>
+      <label for={uid('kwh')}>Consumo elegível médio por unidade (kWh/mês)</label>
+      <div class="simulator__inputwrap simulator__inputwrap--noprefix">
+        <input
+          id={uid('kwh')}
+          data-input="kwh"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value={DEFAULT_KWH}
+          aria-describedby={uid('kwh-hint')}
+        />
+      </div>
+      <label for={uid('tariff')} class="sim-second-label">Valor do kWh na conta (R$)</label>
+      <div class="simulator__inputwrap">
+        <span class="simulator__prefix" aria-hidden="true">R$</span>
+        <input
+          id={uid('tariff')}
+          data-input="tariff"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value="0,95"
+          aria-describedby={uid('kwh-hint')}
+        />
+      </div>
+      <p class="simulator__hint" id={uid('kwh-hint')}>
+        O valor do kWh é um exemplo — ajuste com o valor médio da região. Divida o total da
+        conta pelos kWh consumidos para obter a média.
+      </p>
+    </div>
+
+    <div class="simulator__field">
+      <label id={uid('disc-label')}>Desconto hipotético</label>
+      <div class="sim-discounts" role="group" aria-labelledby={uid('disc-label')}>
+        {SIM_DISCOUNTS.map((value) => (
+          <button
+            type="button"
+            class:list={['sim-discount', { 'is-active': value === DEFAULT_DISCOUNT }]}
+            data-discount={value}
+            aria-pressed={value === DEFAULT_DISCOUNT ? 'true' : 'false'}
+          >
+            {value}%
+          </button>
+        ))}
+      </div>
+      <p class="simulator__hint">
+        Hipótese de cálculo, não é oferta. Percentuais maiores costumam valer só em faixas de
+        consumo mais altas e em algumas distribuidoras, conforme as condições vigentes.
+      </p>
+    </div>
+
+    <div class="simulator__field">
+      <label for={uid('months')}>Período projetado</label>
+      <div class="simulator__inputwrap simulator__inputwrap--noprefix">
+        <select id={uid('months')} data-input="months">
+          {monthsOptions.map((month) => (
+            <option value={month} selected={month === DEFAULT_MONTHS}>
+              {month === 1 ? '1 mês' : `${month} meses`}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="sim-actions">
+      <button type="button" class="btn btn--sm btn--ghost" data-reset>Restaurar valores</button>
+      <p class="sim-feedback" data-feedback-input role="status"></p>
+    </div>
+  </form>
+
+  <div class="simulator__results" aria-live="polite" aria-atomic="true" data-results>
+    <div class="simulator__result simulator__result--save">
+      <span class="simulator__label">Economia mensal coletiva estimada</span>
+      <strong class="simulator__value" data-out="monthly">R$ 0,00</strong>
+      <p class="sim-caption" data-out="detail"></p>
+    </div>
+    <div class="simulator__result">
+      <span class="simulator__label">Economia projetada no período</span>
+      <strong class="simulator__value" data-out="period">R$ 0,00</strong>
+      <p class="sim-caption" data-out="period-detail"></p>
+    </div>
+    <div class="simulator__result">
+      <span class="simulator__label">Unidades aderentes estimadas</span>
+      <strong class="simulator__value" data-out="adherents">0</strong>
+    </div>
+    <div class="simulator__result">
+      <span class="simulator__label">Economia média mensal por unidade</span>
+      <strong class="simulator__value" data-out="per-unit">R$ 0,00</strong>
+    </div>
+
+    <p class="simulator__note">
+      Simulação ilustrativa. Não é oferta nem garantia de economia. Valores dependem da
+      elegibilidade, consumo, condições comerciais, disponibilidade, compensação de créditos
+      e permanência. A base de desconto pode não corresponder ao valor total da fatura. A
+      projeção assume adesões efetivas e permanência no período inteiro, com desconto e base
+      constantes. O simulador não exige dados pessoais nem envia os valores informados para
+      cadastro.
+    </p>
+
+    <div class="simulator__result">
+      <span class="simulator__label">Retorno financeiro</span>
+      <p class="sim-caption" style="margin-top:8px;font-size:0.9rem;color:var(--ink-2)">
+        A depender do modelo adotado e das condições do programa, a parceria também pode gerar
+        retorno financeiro por indicações elegíveis. As regras são avaliadas em reunião, caso a
+        instituição tenha interesse nessa modalidade.
+      </p>
+      <a
+        class="btn btn--sm btn--ghost"
+        style="margin-top:12px"
+        href={links.whatsappInstitucional}
+        target="_blank"
+        rel="noopener noreferrer"
+      >Avaliar o modelo de indicação em reunião</a>
+    </div>
+
+    <div class="sim-cta">
+      <a
+        class="btn btn--primary"
+        href={links.whatsappSimulador}
+        target="_blank"
+        rel="noopener noreferrer"
+      >Quero analisar esse potencial com um licenciado</a>
+      <button type="button" class="btn btn--sm btn--ghost" data-copy>Copiar resumo da simulação</button>
+      <p class="sim-feedback" data-feedback-copy role="status"></p>
+      <a class="sim-link" href={`${parceriasRoutes.faq}#perguntas`}>Entenda as condições no FAQ</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { collectiveEconomy, baseFromKwh, parseNumberBR, formatBRL, clamp } from '../lib/savings.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-simulador-coletivo]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-sim-form]');
+    const modeInputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-mode-input]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const discounts = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-discount]'));
+    const inputMembers = root.querySelector<HTMLInputElement>('[data-input="members"]');
+    const inputAdherence = root.querySelector<HTMLInputElement>('[data-input="adherence"]');
+    const inputBase = root.querySelector<HTMLInputElement>('[data-input="base"]');
+    const inputKwh = root.querySelector<HTMLInputElement>('[data-input="kwh"]');
+    const inputTariff = root.querySelector<HTMLInputElement>('[data-input="tariff"]');
+    const inputMonths = root.querySelector<HTMLSelectElement>('[data-input="months"]');
+    const outMonthly = root.querySelector<HTMLElement>('[data-out="monthly"]');
+    const outPeriod = root.querySelector<HTMLElement>('[data-out="period"]');
+    const outAdherents = root.querySelector<HTMLElement>('[data-out="adherents"]');
+    const outPerUnit = root.querySelector<HTMLElement>('[data-out="per-unit"]');
+    const outDetail = root.querySelector<HTMLElement>('[data-out="detail"]');
+    const outPeriodDetail = root.querySelector<HTMLElement>('[data-out="period-detail"]');
+    const feedbackInput = root.querySelector<HTMLElement>('[data-feedback-input]');
+    const feedbackCopy = root.querySelector<HTMLElement>('[data-feedback-copy]');
+    const copyButton = root.querySelector<HTMLButtonElement>('[data-copy]');
+    const resetButton = root.querySelector<HTMLButtonElement>('[data-reset]');
+    const results = root.querySelector<HTMLElement>('[data-results]');
+
+    const defaults = {
+      members: '1000',
+      adherence: '10',
+      base: root.dataset.defaultBase ?? '150',
+      discount: Number(root.dataset.defaultDiscount ?? '20'),
+      kwh: root.dataset.defaultKwh ?? '300',
+      tariff: (root.dataset.defaultTariff ?? '0.95').replace('.', ','),
+      months: Number(root.dataset.defaultMonths ?? '12'),
+    };
+    const MAX_MEMBERS = 1_000_000;
+
+    let discount = defaults.discount;
+    let lastSummary = '';
+
+    const currentMode = () => (modeInputs.find((i) => i.checked)?.value ?? 'brl') as 'brl' | 'kwh';
+
+    function render() {
+      const mode = currentMode();
+      const rawMembers = (inputMembers?.value ?? '').trim();
+      const rawAdherence = (inputAdherence?.value ?? '').trim();
+      const members = parseNumberBR(rawMembers);
+      const adherence = parseNumberBR(rawAdherence);
+      const months = Number(inputMonths?.value ?? defaults.months) || defaults.months;
+
+      let invalid = '';
+      if (members === null || !Number.isInteger(members) || members < 0 || members > MAX_MEMBERS) {
+        invalid = 'Informe o número de membros como um inteiro entre 0 e 1.000.000.';
+      } else if (adherence === null || adherence < 0 || adherence > 100) {
+        invalid = 'Informe a taxa de adesão entre 0 e 100%.';
+      }
+
+      let base: number | null = null;
+      let detail = '';
+      if (!invalid) {
+        if (mode === 'brl') {
+          const parsed = parseNumberBR(inputBase?.value ?? '');
+          if (parsed === null || parsed < 0) {
+            invalid = 'Informe a base elegível média em reais.';
+          } else {
+            base = parsed;
+          }
+        } else {
+          const kWh = parseNumberBR(inputKwh?.value ?? '');
+          const tariff = parseNumberBR(inputTariff?.value ?? '');
+          if (kWh === null || kWh < 0 || tariff === null || tariff < 0) {
+            invalid = 'Informe o consumo em kWh e o valor do kWh.';
+          } else {
+            base = baseFromKwh(kWh, tariff);
+          }
+        }
+      }
+
+      if (feedbackInput) feedbackInput.textContent = invalid;
+      if (invalid || base === null || members === null || adherence === null) {
+        setText(outMonthly, invalid ? '—' : formatBRL(0));
+        setText(outPeriod, invalid ? '—' : formatBRL(0));
+        setText(outAdherents, invalid ? '—' : '0');
+        setText(outPerUnit, invalid ? '—' : formatBRL(0));
+        setText(outDetail, '');
+        setText(outPeriodDetail, '');
+        results?.classList.toggle('is-invalid', Boolean(invalid));
+        lastSummary = '';
+        if (copyButton) copyButton.disabled = true;
+        return;
+      }
+
+      const result = collectiveEconomy({
+        members,
+        adherencePct: clamp(adherence, 0, 100),
+        eligibleBase: base,
+        discountPct: discount,
+        months,
+      });
+
+      results?.classList.remove('is-invalid');
+      setText(outMonthly, formatBRL(result.monthly));
+      setText(outPeriod, formatBRL(result.period));
+      setText(outAdherents, result.adherents.toLocaleString('pt-BR'));
+      setText(outPerUnit, formatBRL(result.monthlyPerUnit));
+      setText(
+        outDetail,
+        `${result.adherents.toLocaleString('pt-BR')} unidades × ${formatBRL(result.monthlyPerUnit)} de economia média, com base elegível de ${formatBRL(result.base)} e desconto hipotético de ${discount}%.`,
+      );
+      const periodLabel = months === 1 ? '1 mês' : `${months} meses`;
+      setText(outPeriodDetail, `${formatBRL(result.monthly)} por mês durante ${periodLabel}.`);
+
+      lastSummary =
+        `Simulação ilustrativa (parcerias institucionais)\n` +
+        `Membros/unidades potenciais: ${members.toLocaleString('pt-BR')}\n` +
+        `Taxa de adesão hipotética: ${adherence.toLocaleString('pt-BR')}%\n` +
+        `Unidades aderentes estimadas: ${result.adherents.toLocaleString('pt-BR')}\n` +
+        `Base elegível média por unidade: ${formatBRL(result.base)}\n` +
+        `Desconto hipotético: ${discount}%\n` +
+        `Economia média mensal por unidade: ${formatBRL(result.monthlyPerUnit)}\n` +
+        `Economia mensal coletiva estimada: ${formatBRL(result.monthly)}\n` +
+        `Período projetado: ${periodLabel}\n` +
+        `Economia projetada no período: ${formatBRL(result.period)}\n` +
+        `Não é oferta nem garantia de economia.`;
+      if (copyButton) copyButton.disabled = false;
+    }
+
+    function setText(element: HTMLElement | null, text: string) {
+      if (element) element.textContent = text;
+    }
+
+    let renderTimer: number | undefined;
+    function scheduleRender() {
+      window.clearTimeout(renderTimer);
+      renderTimer = window.setTimeout(render, 300);
+    }
+
+    function setDiscount(value: number) {
+      discount = value;
+      discounts.forEach((button) => {
+        const active = Number(button.dataset.discount) === value;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      render();
+    }
+
+    function reset() {
+      if (inputMembers) inputMembers.value = defaults.members;
+      if (inputAdherence) inputAdherence.value = defaults.adherence;
+      if (inputBase) inputBase.value = defaults.base;
+      if (inputKwh) inputKwh.value = defaults.kwh;
+      if (inputTariff) inputTariff.value = defaults.tariff;
+      if (inputMonths) inputMonths.value = String(defaults.months);
+      modeInputs.forEach((input) => { input.checked = input.value === 'brl'; });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== 'brl'; });
+      if (feedbackCopy) feedbackCopy.textContent = '';
+      setDiscount(defaults.discount);
+      inputMembers?.focus();
+    }
+
+    modeInputs.forEach((input) =>
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== input.value;
+        });
+        render();
+      }),
+    );
+
+    [inputMembers, inputAdherence, inputBase, inputKwh, inputTariff, inputMonths].forEach((input) => {
+      input?.addEventListener('input', scheduleRender);
+      input?.addEventListener('change', scheduleRender);
+    });
+
+    discounts.forEach((button) =>
+      button.addEventListener('click', () => setDiscount(Number(button.dataset.discount))),
+    );
+
+    resetButton?.addEventListener('click', reset);
+    form?.addEventListener('submit', (event) => event.preventDefault());
+
+    copyButton?.addEventListener('click', async () => {
+      if (!lastSummary || !feedbackCopy) return;
+      const fallback = () => {
+        // alternativa quando a API de clipboard não está disponível/permitida
+        const area = document.createElement('textarea');
+        area.value = lastSummary;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        feedbackCopy.textContent = ok
+          ? 'Resumo copiado para a área de transferência.'
+          : 'Não foi possível copiar automaticamente. Selecione os valores na tela.';
+      };
+      try {
+        await navigator.clipboard.writeText(lastSummary);
+        feedbackCopy.textContent = 'Resumo copiado para a área de transferência.';
+      } catch {
+        fallback();
+      }
+    });
+
+    render();
+  }
+</script>

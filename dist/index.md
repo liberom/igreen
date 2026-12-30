@@ -4,7 +4,7 @@
 
 **Página:** https://economizenaconta.com.br/  
 **Última atualização:** 21/12/2026  
-**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+**Operador:** Vinícius Líbero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
 
 > **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. O site não tem formulário próprio; dados podem chegar por Leads do Meta, WhatsApp e Cloudflare Web Analytics, conforme a política de privacidade.
 
@@ -44,7 +44,7 @@ O iGreen Club é um bônus gratuito para clientes ativados, com acesso a descont
 
 ## Simulador de economia
 
-O simulador estima a economia com base no valor médio da conta de luz e uma simulação de 20% de desconto. Exemplos de faixas: casa R$ 300, empresa R$ 800, condomínio R$ 1.500. O resultado é ilustrativo e varia por estado e distribuidora.
+O simulador estima a economia sobre uma base elegível hipotética (padrão: R$ 150 por mês, ou consumo em kWh × valor do kWh) e um desconto hipotético (padrão: 20%; opções de 8% a 28%). O resultado é ilustrativo, não é oferta, e varia por distribuidora, consumo e condições vigentes. Quem não sabe a base elegível pode informar o valor total da conta e a parcela estimada elegível.
 
 ## Como funciona a ativação
 

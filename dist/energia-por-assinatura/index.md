@@ -4,7 +4,7 @@
 
 **Página:** https://economizenaconta.com.br/energia-por-assinatura/  
 **Última atualização:** 21/12/2026  
-**Operador:** Vinicius Libero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
+**Operador:** Vinícius Líbero Moreira — Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. (CNPJ 64.250.012/0001-57).
 
 > **Aviso:** este site não é um site oficial da iGreen Energy; o licenciado não é funcionário da empresa. O site não tem formulário próprio; dados podem chegar por Leads do Meta, WhatsApp e Cloudflare Web Analytics, conforme a política de privacidade.
 
@@ -78,5 +78,5 @@ O envio é 100% digital, por foto, direto pelo celular.
 ## Links
 
 - [Página inicial](https://economizenaconta.com.br/index.md)
-- [Geração própria](https://economizenaconta.com.br/geracao-propria/index.md)
+- [Outros produtos](https://economizenaconta.com.br/outros-produtos/index.md)
 - [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md)

@@ -1,5 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  whatsappUrl,
+  whatsappMessages,
+  CONTACT_PHONE_DISPLAY,
+} from '../data/site';
 
 const title = 'Política de Privacidade — Economize na Conta';
 const description =
@@ -29,7 +34,7 @@ const description =
           distinção comercial, nominal, visual ou linguística com o site oficial.
         </p>
         <p>
-          Este site é operado por Vinicius Libero Moreira, Licenciado Autorizado
+          Este site é operado por Vinícius Líbero Moreira, Licenciado Autorizado
           iGreen Energy (ID 197608), por meio da Villa Representações Ltda. —
           CNPJ 64.250.012/0001-57. A Villa é a controladora dos dados tratados
           por este site.
@@ -198,7 +203,7 @@ const description =
           WhatsApp abaixo; um canal por e-mail será implementado posteriormente.
         </p>
         <p>
-          WhatsApp: <a href="https://wa.me/552173040623?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20uma%20solicita%C3%A7%C3%A3o%20de%20privacidade.">55 21 73040623</a>.
+          WhatsApp: <a href={whatsappUrl(whatsappMessages.privacidade)}>{CONTACT_PHONE_DISPLAY}</a>.
           A iGreen também publica política de privacidade em
           <a href="https://www.igreenenergy.com.br/politica-de-privacidade" target="_blank" rel="noopener noreferrer">igreenenergy.com.br</a>.
         </p>

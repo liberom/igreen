@@ -1,0 +1,393 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Video from '../components/Video.astro';
+import { links } from '../data/site';
+
+const breadcrumbs = [
+  { name: 'Início', href: '/' },
+  { name: 'Outros Produtos', href: '/outros-produtos' },
+];
+const title = 'Outros Produtos — Conexão Solar, Placas, Seguros, Telecom e Mob | iGreen Energy';
+const description =
+  'Conheça as demais conexões iGreen: geração própria com Conexão Solar e Conexão Placas, proteção veicular com Conexão Seguros, telefonia móvel com Conexão Telecom e eletropostos com Conexão Mob.';
+
+const products = [
+  { href: '#geracao-propria', label: 'Geração Própria', note: 'Conexão Solar e Conexão Placas' },
+  { href: '#conexao-seguros', label: 'Conexão Seguros', note: 'Proteção veicular' },
+  { href: '#conexao-telecom', label: 'Conexão Telecom', note: 'Telefonia móvel' },
+  { href: '#conexao-mob', label: 'Conexão Mob', note: 'Eletropostos' },
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs}>
+  <section class="hero hero--tight">
+    <div class="wrap hero__inner">
+      <p class="kicker">Outros produtos</p>
+      <h1 class="hero__title">
+        As conexões iGreen <em>além da energia</em>
+      </h1>
+      <p class="hero__sub">
+        Geração própria, proteção veicular, telefonia móvel e eletropostos: soluções que
+        ampliam o ecossistema iGreen para o seu dia a dia.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Navegação entre os produtos">
+    <div class="wrap">
+      <div class="grid grid--4">
+        {products.map((product) => (
+          <a class="card card--link" href={product.href}>
+            <h2 style="font-size:1.05rem;font-weight:700">{product.label}</h2>
+            <p style="margin-top:4px;font-size:0.9rem;color:var(--ink-2)">{product.note}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GERAÇÃO PRÓPRIA: CONEXÃO SOLAR + CONEXÃO PLACAS -->
+  <section class="section section--alt" id="geracao-propria">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Geração própria</p>
+        <h2 class="section__title">Painéis no <em>seu telhado</em></h2>
+        <p class="section__sub">
+          Para quem faz questão de ter os painéis físicos no imóvel, são duas modalidades:
+          a Conexão Solar e a Conexão Placas.
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap" id="conexao-solar" style="margin-top:34px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Conexão Solar</p>
+        <h3 class="section__title" style="font-size:clamp(1.35rem, 3vw, 2rem)">Sua usina <em>sem investimento</em></h3>
+      </div>
+
+      <ul class="bullets" style="margin-top:16px">
+        <li class="bullet">
+          <div>
+            <h3>A iGreen investe por você</h3>
+            <p>A iGreen arca com todo o investimento e a instalação das placas solares no imóvel.</p>
+          </div>
+        </li>
+        <li class="bullet">
+          <div>
+            <h3>Economia imediata</h3>
+            <p>Você começa a economizar na hora e, ao final do contrato, o sistema passa a ser 100% seu.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p style="margin-top:18px;text-align:center">
+        <a href={links.solar} target="_blank" rel="noopener" class="btn btn--brand">Tenho interesse</a>
+      </p>
+
+      <div class="video-grid" style="margin-top:26px">
+        <Video id="kRTfyk9wKiY" title="Entenda a Conexão Solar" />
+        <Video id="srBsev2rXhY" title="Conexão Solar — Filme completo" />
+      </div>
+    </div>
+
+    <div class="wrap" id="conexao-placas" style="margin-top:44px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Conexão Placas</p>
+        <h3 class="section__title" style="font-size:clamp(1.35rem, 3vw, 2rem)">Projetos de engenharia <em>sob medida</em></h3>
+      </div>
+
+      <ul class="bullets" style="margin-top:16px">
+        <li class="bullet">
+          <div>
+            <h3>Projeto sob medida</h3>
+            <p>Projetos fotovoltaicos customizados para o seu imóvel, com instalação e suporte técnico.</p>
+          </div>
+        </li>
+        <li class="bullet">
+          <div>
+            <h3>Compra direta</h3>
+            <p>Para quem prefere comprar o próprio sistema à vista ou via financiamento bancário.</p>
+          </div>
+        </li>
+      </ul>
+
+      <p style="margin-top:18px;text-align:center">
+        <a href={links.placas} target="_blank" rel="noopener" class="btn btn--ghost">Quero um orçamento</a>
+      </p>
+    </div>
+
+    <div class="wrap" style="margin-top:44px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Qual escolher?</p>
+        <h3 class="section__title" style="font-size:clamp(1.35rem, 3vw, 2rem)">Sem investimento ou <em>compra direta</em>?</h3>
+      </div>
+
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th>Conexão Solar</th>
+            <th>Conexão Placas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Investimento inicial</td><td>R$ 0 (iGreen investe)</td><td>À vista ou financiado</td></tr>
+          <tr><td>Quem é o dono do sistema</td><td>Você, ao final do contrato</td><td>Você, desde a instalação</td></tr>
+          <tr><td>Instalação e suporte</td><td>Incluídas</td><td>Incluídas</td></tr>
+          <tr><td>Indicado para</td><td>Quer economizar sem investir</td><td>Quer o sistema próprio</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:20px;font-size:0.88rem;color:var(--ink-3);text-align:center">
+        Valores, prazos e condições variam conforme o projeto e a região. Consulte o seu licenciado.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONEXÃO SEGUROS -->
+  <section class="section" id="conexao-seguros">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Conexão Seguros · Proteção veicular</p>
+        <h2 class="section__title">Segurança para você e o seu <em>carro</em></h2>
+        <p class="section__sub">
+          Segurança contra os imprevistos do dia a dia, com uma solução simples e sem
+          burocracia, em parceria com a BP Seguradora.
+        </p>
+      </div>
+
+      <div class="grid grid--2" style="align-items:start">
+        <div>
+          <ul class="bullets">
+            <li class="bullet">
+              <span class="bullet__icon"><Icon name="shield" size={20} /></span>
+              <div>
+                <h3>BP Seguradora</h3>
+                <p>Parceria com a BP Seguradora, especializada em veículos elétricos e híbridos.</p>
+              </div>
+            </li>
+            <li class="bullet">
+              <span class="bullet__icon"><Icon name="check" size={20} /></span>
+              <div>
+                <h3>Flexível e sem fidelidade</h3>
+                <p>Pagamento mensal, planos flexíveis e sem fidelidade.</p>
+              </div>
+            </li>
+            <li class="bullet">
+              <span class="bullet__icon"><Icon name="money" size={20} /></span>
+              <div>
+                <h3>Cashback por indicação</h3>
+                <p>Cashback por indicação, conforme regras do programa oficial.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <Video id="FOVspN209G4" title="Como tudo começou — iGreen e BP Seguradora" />
+      </div>
+
+      <div class="card" style="margin-top:26px">
+        <h3>Cobertura para o seu dia a dia</h3>
+        <p>
+          Seguro auto e moto com pagamento mensal e sem fidelidade, com planos flexíveis e
+          cobertura nacional. Especializado em veículos elétricos e híbridos.
+        </p>
+        <p style="margin-top:16px">
+          <a href={links.seguros} target="_blank" rel="noopener" class="btn btn--brand">
+            Quero proteger meu veículo
+          </a>
+        </p>
+      </div>
+
+      <div class="video-grid" style="margin-top:26px">
+        <Video id="YYu62Vj0VmM" title="Nova parceria — iGreen e BP Seguradora" />
+        <Video id="gTq0y4RJlPc" title="Vistoria Seguros" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONEXÃO TELECOM -->
+  <section class="section section--alt" id="conexao-telecom">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Conexão Telecom · Telefonia móvel</p>
+        <h2 class="section__title">A internet que <em>acumula</em> e o sinal que não cai</h2>
+        <p class="section__sub">
+          A iGreen vai além da energia elétrica. Com a Conexão Telecom, os gigabytes que você não
+          usou voltam como saldo no mês seguinte.
+        </p>
+      </div>
+
+      <div class="grid grid--2" style="align-items:start">
+        <ul class="bullets">
+          <li class="bullet">
+            <span class="bullet__icon"><Icon name="phone" size={20} /></span>
+            <div>
+              <h3>Cobertura Nacional</h3>
+              <p>Parceria com as maiores operadoras do Brasil, com captação automática do melhor sinal disponível.</p>
+            </div>
+          </li>
+          <li class="bullet">
+            <span class="bullet__icon"><Icon name="check" size={20} /></span>
+            <div>
+              <h3>Banda cumulativa</h3>
+              <p>Os gigabytes de dados não utilizados no mês acumulam para o mês seguinte.</p>
+            </div>
+          </li>
+          <li class="bullet">
+            <span class="bullet__icon"><Icon name="spark" size={20} /></span>
+            <div>
+              <h3>Planos customizáveis</h3>
+              <p>Você não fica preso a uma franquia: aumente ou diminua os gigabytes na hora que quiser.</p>
+            </div>
+          </li>
+          <li class="bullet">
+            <span class="bullet__icon"><Icon name="bolt" size={20} /></span>
+            <div>
+              <h3>Cobertura 5G</h3>
+              <p>Internet de alta velocidade e cobertura nacional para você ficar sempre conectado.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="card">
+          <span class="card__icon"><Icon name="phone" size={24} /></span>
+          <h3>Vantagens de ser cliente</h3>
+          <ul class="checks" style="margin-top:12px">
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+              Sem fidelidade
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+              Dados que acumulam
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+              Cobertura 5G de alta velocidade
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+              Cashback por indicação, conforme regras do programa oficial
+            </li>
+          </ul>
+          <p style="margin-top:18px">
+            <a href={links.telecom} target="_blank" rel="noopener" class="btn btn--brand">Quero fazer a portabilidade</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="video-grid" style="margin-top:26px">
+        <Video
+          id="LS5QMg5IeT8"
+          title="Quais as vantagens de ser iGreen Telecom? Com Márcio Garcia"
+        />
+        <Video
+          id="bf7xcIH5A-k"
+          title="iGreen Cast — O que a iGreen Telecom está fazendo para revolucionar o mercado?"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONEXÃO MOB -->
+  <section class="section" id="conexao-mob">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Conexão Mob · Mobilidade elétrica</p>
+        <h2 class="section__title">
+          Infraestrutura de <em>eletropostos</em>
+        </h2>
+        <p class="section__sub">
+          Infraestrutura para recarga de veículos elétricos — e uma excelente
+          opção de investimento para comércios, frotas e postos.
+        </p>
+        <ul class="checks" style="margin-top:22px">
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+            Aplicativo para localizar, iniciar e acompanhar recargas
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+            Excelente opção como investimento
+          </li>
+        </ul>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card">
+          <span class="card__icon">
+            <Icon name="plug" size={22} />
+          </span>
+          <h3>Carga lenta · ~4h (7 kW)</h3>
+          <p>Ideal para comércios como pousadas, onde o carro fica estacionado por mais tempo.</p>
+        </article>
+        <article class="card">
+          <span class="card__icon">
+            <Icon name="bolt" size={22} />
+          </span>
+          <h3>Carga rápida · ~1h (40 kW)</h3>
+          <p>Ideal para comércios como shopping centers, com alto fluxo de veículos.</p>
+        </article>
+        <article class="card">
+          <span class="card__icon">
+            <Icon name="spark" size={22} />
+          </span>
+          <h3>Carga ultra-rápida · 25 min (80 kW)</h3>
+          <p>Ideal para postos de combustível e operações de alta rotatividade.</p>
+        </article>
+      </div>
+
+      <div class="hero__cta" style="justify-content:center">
+        <a href={links.mob} target="_blank" rel="noopener" class="btn btn--brand">
+          Quero investir em eletroposto
+        </a>
+        <a href={links.mobMigracao} target="_blank" rel="noopener" class="btn btn--ghost">
+          Quero migrar meu eletroposto para iGreen
+        </a>
+      </div>
+
+      <div class="video-grid" style="margin-top:26px">
+        <Video
+          id="FWGndOXfqNo?si=V-nyvWEzX5mjyfQ2"
+          title="O Melhor Investimento do Ano - Eletropostos iGreen"
+        />
+        <Video
+          id="VXyuGODQc2o"
+          title="Versão Editada — LANÇAMENTO OFICIAL Eletroposto iGreen"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERAÇÃO REGULADA -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap" style="max-width:840px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Operação regulada</p>
+        <h2 class="section__title">Transparência <em>em cada conexão</em></h2>
+      </div>
+      <div style="margin-top:20px;padding:20px;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius)">
+        <h3 style="font-size:1rem;margin-bottom:12px;color:var(--ink)">⚠ Informações obrigatórias</h3>
+        <ul style="margin:0;padding-left:1.25rem;font-size:0.9rem;line-height:1.8;color:var(--ink-2)">
+          <li>A iGreen atua no segmento de <strong>geração compartilhada de energia</strong>;</li>
+          <li><strong>Não possui vínculo</strong> com a concessionária ou distribuidora de energia local;</li>
+          <li>A adesão <strong>não se trata de programa governamental ou benefício público</strong>;</li>
+          <li>A compensação dos créditos ocorre <strong>conforme as regras aplicáveis à geração distribuída</strong>;</li>
+          <li>O cliente <strong>poderá receber cobranças distintas</strong> (boleto da distribuidora + boleto iGreen);</li>
+          <li><strong>Percentuais, prazos e condições constam expressamente do contrato assinado</strong> e variam conforme distribuidora, consumo e regras vigentes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Quer conhecer a conexão certa para <em>você?</em>"
+    text="Fale com o seu licenciado iGreen e encontre a Conexão Solar, Placas, Seguros, Telecom ou Mob."
+    primary="Falar com consultor"
+    primaryHref={links.consultor}
+    badges={['Atendimento consultivo', 'Conexões oficiais iGreen', 'Condições conforme contrato']}
+  />
+</BaseLayout>

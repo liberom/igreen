@@ -1,27 +1,31 @@
 # iGreen Energy
 
-> iGreen Energy é um ecossistema brasileiro de energia solar por assinatura, geração própria, telefonia, seguros e mobilidade elétrica. O site explica cada Conexão, as economias estimadas e o programa de licenciados. Não é o site oficial da iGreen Energy: é operado por Vinicius Libero Moreira, licenciado autorizado (ID 197608), por meio da Villa Representações Ltda.
+> iGreen Energy é um ecossistema brasileiro de energia solar por assinatura, geração própria, telefonia, seguros e mobilidade elétrica. O site explica cada Conexão, as economias estimadas e o programa de licenciados. Não é o site oficial da iGreen Energy: é operado por Vinícius Líbero Moreira, licenciado autorizado (ID 197608), por meio da Villa Representações Ltda.
 
 ## Páginas principais
 
 - [Início](https://economizenaconta.com.br/index.md): oferta principal, iGreen Club, simulador, resultados e objeções.
 - [Energia por assinatura](https://economizenaconta.com.br/energia-por-assinatura/index.md): Conexão Green (Grupo B) e Conexão Livre (Grupo A), comparação com painel e documentos.
-- [Geração própria](https://economizenaconta.com.br/geracao-propria/index.md): Conexão Solar e Conexão Placas, com comparação de investimento e propriedade.
-- [Veículos](https://economizenaconta.com.br/veiculos/index.md): Conexão Mob (7, 40 e 80 kW) e Conexão Seguros com a BP Seguradora.
-- [Conectividade](https://economizenaconta.com.br/conectividade/index.md): Conexão Telecom, internet acumulativa, 5G e portabilidade.
+- [Outros produtos](https://economizenaconta.com.br/outros-produtos/index.md): Conexão Solar e Conexão Placas (geração própria), Conexão Seguros, Conexão Telecom (telefonia móvel) e Conexão Mob (eletropostos de 7, 40 e 80 kW).
 - [Sobre a iGreen](https://economizenaconta.com.br/sobre-a-igreen/index.md): história, marcos de 2021 a 2026, números, reguladores e sede.
 - [Seja licenciado](https://economizenaconta.com.br/seja-licenciado/index.md): renda recorrente, simulador, estrutura, plano de carreira e licença Connect.
 - [Perguntas frequentes](https://economizenaconta.com.br/faq/index.md): 20 perguntas de clientes e licenciados.
+
+## Parcerias institucionais
+
+- [Parcerias institucionais](https://economizenaconta.com.br/parcerias-institucionais/index.md): proposta de benefício em energia para associações, sindicatos e instituições; modelos de colaboração e etapas de implantação.
+- [FAQ institucional](https://economizenaconta.com.br/parcerias-institucionais/faq/index.md): 23 perguntas sobre benefício, operação, retorno financeiro e formalização.
+- [Simulador coletivo](https://economizenaconta.com.br/parcerias-institucionais/simulador/index.md): estimativa de economia para a base de membros, sem envio de dados pessoais.
 
 ## Soluções
 
 - [Conexão Green](https://economizenaconta.com.br/energia-por-assinatura/index.md): energia solar por assinatura para residências e comércios, com até 20% de desconto estimado.
 - [Conexão Livre](https://economizenaconta.com.br/energia-por-assinatura/index.md): Mercado Livre de Energia para empresas do Grupo A, com até 30% de redução estimada.
-- [Conexão Solar](https://economizenaconta.com.br/geracao-propria/index.md): geração própria com investimento da iGreen; o sistema passa a ser do cliente ao final do contrato.
-- [Conexão Placas](https://economizenaconta.com.br/geracao-propria/index.md): projeto fotovoltaico sob medida para compra à vista ou financiamento.
-- [Conexão Mob](https://economizenaconta.com.br/veiculos/index.md): eletropostos de 7 kW, 40 kW e 80 kW.
-- [Conexão Seguros](https://economizenaconta.com.br/veiculos/index.md): seguro auto e moto com a BP Seguradora, sem fidelidade.
-- [Conexão Telecom](https://economizenaconta.com.br/conectividade/index.md): telefonia móvel com internet acumulativa e 5G.
+- [Conexão Solar](https://economizenaconta.com.br/outros-produtos/index.md): geração própria com investimento da iGreen; o sistema passa a ser do cliente ao final do contrato.
+- [Conexão Placas](https://economizenaconta.com.br/outros-produtos/index.md): projeto fotovoltaico sob medida para compra à vista ou financiamento.
+- [Conexão Mob](https://economizenaconta.com.br/outros-produtos/index.md): eletropostos de 7 kW, 40 kW e 80 kW.
+- [Conexão Seguros](https://economizenaconta.com.br/outros-produtos/index.md): seguro auto e moto com a BP Seguradora, sem fidelidade.
+- [Conexão Telecom](https://economizenaconta.com.br/outros-produtos/index.md): telefonia móvel com internet acumulativa e 5G.
 - [Licenciamento](https://economizenaconta.com.br/seja-licenciado/index.md): programa de licenciados com comissão recorrente e licença Connect.
 
 ## Sobre, regulação e licenciamento

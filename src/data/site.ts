@@ -3,22 +3,20 @@ export interface NavLink {
   label: string;
 }
 
-/** Base URL for GitHub Pages deployment (set via astro.config.mjs `base: '/igreen'`) */
+/** Base URL for deployment (set via astro.config.mjs `base: '/'`) */
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 export const navLinks: NavLink[] = [
   { href: `${base}`, label: 'Início' },
   { href: `${base}sobre-a-igreen`, label: 'Sobre a iGreen' },
   { href: `${base}energia-por-assinatura`, label: 'Energia por Assinatura' },
-  { href: `${base}geracao-propria`, label: 'Geração Própria' },
-  { href: `${base}veiculos`, label: 'Veículos' },
-  { href: `${base}conectividade`, label: 'Conectividade' },
+  { href: `${base}outros-produtos`, label: 'Outros Produtos' },
   { href: `${base}faq`, label: 'FAQ' },
 ];
 
 export const licensee = {
   role: 'Licenciado Autorizado iGreen Energy',
-  name: 'Vinicius Libero Moreira',
+  name: 'Vinícius Líbero Moreira',
   id: '197608',
 };
 
@@ -27,22 +25,84 @@ export const company = {
   legalName: 'iGreen Energia Comércio e Serviços LTDA',
 };
 
+/* ------------------------------------------------------------------ */
+/* Contato — fonte única de verdade (WhatsApp, telefone, e-mail)      */
+/* ------------------------------------------------------------------ */
+
+/** Número de WhatsApp em formato E.164 sem "+", como exige o wa.me */
+export const CONTACT_WHATSAPP_E164 = '5531973040623';
+/** Telefone para exibição textual */
+export const CONTACT_PHONE_DISPLAY = '(31) 97304-0623';
+/** Telefone para links tel: */
+export const CONTACT_PHONE_TEL = '+553****0623';
+/** E-mail público do licenciado */
+export const CONTACT_EMAIL = 'vinicius@economizenaconta.com.br';
+
+/** Monta um link wa.me com mensagem pré-preenchida (encodeURIComponent). */
+export function whatsappUrl(message?: string): string {
+  return message
+    ? `https://wa.me/${CONTACT_WHATSAPP_E164}?text=${encodeURIComponent(message)}`
+    : `https://wa.me/${CONTACT_WHATSAPP_E164}`;
+}
+
+/** Monta um link mailto: com assunto codificado. */
+export function mailtoUrl(subject?: string): string {
+  return subject
+    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`
+    : `mailto:${CONTACT_EMAIL}`;
+}
+
+/** Mensagens pré-preenchidas por contexto — não reutilizar a de um contexto em outro. */
+export const whatsappMessages = {
+  geral: 'Vim pelo site. Quero saber mais sobre a oferta da iGreen.',
+  consultor: 'Vim pelo site. Quero saber mais sobre a Geração Própria.',
+  solar:
+    'Vim pelo site. Estou interessado na usina sem investimento da iGreen (Conexão Solar).',
+  placas:
+    'Vim pelo site. Gostaria de orçar um projeto de usina solar (Conexão Placas).',
+  elegibilidade:
+    'Olá, Vinícius! Quero consultar a elegibilidade da minha conta de luz para a energia por assinatura.',
+  institucional:
+    'Olá, Vinícius! Represento uma instituição e gostaria de conhecer a proposta de parceria em energia.',
+  simuladorInstitucional:
+    'Olá, Vinícius! Gostaria de avaliar o potencial de economia em energia para os membros da minha instituição.',
+  membros: 'Olá, Vinícius! Gostaria de saber mais sobre o benefício de energia.',
+  privacidade:
+    'Olá, gostaria de fazer uma solicitação de privacidade.',
+  posInteresse:
+    'Olá! Preenchi o formulário sobre energia por assinatura e gostaria de saber os próximos passos.',
+};
+
 export const contact = {
-  link: 'https://linke.ro/igreen',
-  whatsapp: 'https://wa.me/552173040623?text=Vim%20pelo%20site.%20Quero%20saber%20mais%20sobre%20a%20oferta%20da%20iGreen.',
+  whatsapp: whatsappUrl(whatsappMessages.geral),
+  phoneDisplay: CONTACT_PHONE_DISPLAY,
+  phoneTel: CONTACT_PHONE_TEL,
+  email: CONTACT_EMAIL,
+  emailUrl: mailtoUrl('Parceria institucional — energia'),
 };
 
 /** Links de conversão. As URLs longas ficam só no href — nunca como texto visível. */
 export const links = {
   cadastroMin: 'https://green.igreenenergy.com.br/autoconexao/?id=197608&desc=min',
   cadastroMax: 'https://green.igreenenergy.com.br/autoconexao/?id=197608&desc=max',
-  consultor: 'https://wa.me/552173040623?text=Vim%20pelo%20site.%20Quero%20saber%20mais%20sobre%20a%20Geração%20Própria.',
-  solar: 'https://wa.me/552173040623?text=Vim%20pelo%20site.%20Estou%20interessado%20na%20usina%20sem%20investimento%20da%20iGreen%20(Conex%C3%A3o%20Solar).',
-  placas: 'https://wa.me/552173040623?text=Vim%20pelo%20site.%20Gostaria%20de%20or%C3%A7ar%20um%20projeto%20de%20usina%20solar%20(Conex%C3%A3o%20Placas).',
+  consultor: whatsappUrl(whatsappMessages.consultor),
+  solar: whatsappUrl(whatsappMessages.solar),
+  placas: whatsappUrl(whatsappMessages.placas),
+  elegibilidade: whatsappUrl(whatsappMessages.elegibilidade),
+  whatsappInstitucional: whatsappUrl(whatsappMessages.institucional),
+  whatsappSimulador: whatsappUrl(whatsappMessages.simuladorInstitucional),
+  whatsappMembros: whatsappUrl(whatsappMessages.membros),
   seguros: 'https://seguros.igreenenergy.com.br?t=fL9tC7D_Y5yT1qjHk1etJUhaChpT4JFl3mSgBFs7dt9tx5wdg-4',
   mob: 'https://igreenmob.com.br/?ref=84ec7d88%2D22c3%2D4a9b%2Dbb2d%2D046c0ab3c964',
   mobMigracao: 'https://igreenmob.com.br/migracao?ref=84ec7d88%2D22c3%2D4a9b%2Dbb2d%2D046c0ab3c964',
   livre: 'https://livre.igreenenergy.com.br/?ref=84ec7d88-22c3-4a9b-bb2d-046c0ab3c964',
   telecom: 'https://telecom.igreenenergy.com.br/?id=84ec7d88-22c3-4a9b-bb2d-046c0ab3c964&autoConnection=true&chip=esim',
   licenca: 'https://expansao.igreenenergy.com.br/?id=197608&checkout=true&tipolicenca=CONNECT',
+};
+
+/** Rotas do núcleo institucional (parcerias). */
+export const parceriasRoutes = {
+  landing: `${base}parcerias-institucionais`,
+  faq: `${base}parcerias-institucionais/faq`,
+  simulador: `${base}parcerias-institucionais/simulador`,
 };

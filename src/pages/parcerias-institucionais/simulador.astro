@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CollectiveSimulator from '../../components/CollectiveSimulator.astro';
+import { links, parceriasRoutes, contact, licensee } from '../../data/site';
+---
+
+<BaseLayout
+  title="Simulador de economia coletiva | Parcerias institucionais"
+  description="Estime a economia potencial para os membros da sua instituição e visualize um cenário ilustrativo de adesão. Nenhum dado pessoal ou conta de luz precisa ser enviado."
+  breadcrumbs={[
+    { name: 'Início', href: '/' },
+    { name: 'Parcerias institucionais', href: '/parcerias-institucionais' },
+    { name: 'Simulador', href: '/parcerias-institucionais/simulador' },
+  ]}
+>
+  <section class="hero hero--tight">
+    <div class="wrap hero__inner">
+      <p class="kicker">Parcerias institucionais</p>
+      <h1 class="hero__title">Simule o impacto da <em>economia</em> em energia</h1>
+      <p class="hero__sub">
+        Estime a economia potencial para os membros da sua instituição e visualize um cenário
+        ilustrativo de adesão. Nenhum dado pessoal ou conta de luz precisa ser enviado.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <CollectiveSimulator />
+
+      <p class="inst-note">
+        O simulador não exige dados pessoais nem envia os valores informados para cadastro.
+        Nenhum valor é salvo ou transmitido: o cálculo é feito no seu navegador.
+      </p>
+
+      <div class="callout callout--neutral" style="margin-top:22px">
+        <strong>Como interpretar o resultado.</strong> A simulação usa uma base elegível
+        hipotética e um desconto hipotético escolhidos por você. Cada unidade consumidora é
+        analisada individualmente, e a oferta concreta depende de elegibilidade, consumo,
+        condições comerciais e disponibilidade. O percentual de desconto não é nacional e pode
+        variar por distribuidora e faixa de consumo.
+      </div>
+
+      <div class="hero__cta" style="margin-top:26px">
+        <a class="btn btn--ghost" href={parceriasRoutes.faq}>Entender as condições no FAQ</a>
+        <a class="btn btn--ghost" href={parceriasRoutes.landing}>Conhecer a proposta de parceria</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker">Próximo passo</p>
+        <h2 class="section__title">Levar essa conversa para a sua <em>instituição</em></h2>
+        <p class="section__sub">
+          Agende uma conversa sem compromisso para avaliar a melhor modalidade de parceria.
+        </p>
+      </div>
+      <div class="hero__cta">
+        <a
+          class="btn btn--primary"
+          href={links.whatsappSimulador}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Quero analisar esse potencial com um licenciado</a>
+        <a class="btn btn--ghost-light" href={contact.emailUrl}>Enviar e-mail</a>
+      </div>
+      <div class="inst-contact">
+        <p><strong>{licensee.name}</strong> | {licensee.role} — ID {licensee.id}</p>
+        <p>
+          WhatsApp: <a href={links.whatsappSimulador} target="_blank" rel="noopener noreferrer">{contact.phoneDisplay}</a>
+          &nbsp;·&nbsp;
+          E-mail: <a href={contact.emailUrl}>{contact.email}</a>
+        </p>
+        <p>
+          Este site é operado por um licenciado autorizado iGreen Energy e não é um canal
+          corporativo oficial da iGreen Energy.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

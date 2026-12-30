@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const whatsapp =
-  'https://wa.me/552173040623?text=' +
-  encodeURIComponent(
-    'Olá! Preenchi o formulário sobre energia por assinatura e gostaria de saber os próximos passos.',
-  );
+import { whatsappUrl, whatsappMessages } from '../data/site';
+
+const whatsapp = whatsappUrl(whatsappMessages.posInteresse);
 ---
 
 <BaseLayout
@@ -62,7 +60,7 @@ const whatsapp =
         <div class="thank-you__disclaimer">
           <p>
             Este site não é oficial da iGreen Energy e não é a distribuidora
-            local. Vinicius Libero Moreira é Licenciado Autorizado iGreen Energy
+            local. Vinícius Líbero Moreira é Licenciado Autorizado iGreen Energy
             (ID 197608), por meio de Villa Representações Ltda. — CNPJ
             64.250.012/0001-57. A iGreen Energia Comércio e Serviços LTDA, CNPJ
             44.159.238/0001-30, tem a matriz em R. Marfim, 265 — Jaraguá,

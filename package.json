@@ -10,6 +10,7 @@
     "prebuild": "npm run generate:llms",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "node --test tests/savings.test.mjs tests/remuneration.test.mjs tests/partners.test.mjs",
     "check": "astro check"
   },
   "dependencies": {

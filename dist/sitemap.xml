@@ -1,40 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- iGreen Energy — 9 páginas canônicas. Última atualização: 21/12/2026. -->
+  <!-- iGreen Energy — páginas canônicas indexáveis. Última atualização: 30/12/2026. -->
+  <!-- /parcerias-institucionais/[slug]/ (landings de parceiros) ficam fora por serem noindex por padrão. -->
   <url>
     <loc>https://economizenaconta.com.br/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://economizenaconta.com.br/energia-por-assinatura/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-    <loc>https://economizenaconta.com.br/geracao-propria/</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://economizenaconta.com.br/veiculos/</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://economizenaconta.com.br/conectividade/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://economizenaconta.com.br/outros-produtos/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://economizenaconta.com.br/sobre-a-igreen/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://economizenaconta.com.br/seja-licenciado/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
-      <loc>https://economizenaconta.com.br/faq/</loc>
-      <lastmod>2026-12-21</lastmod>
-    </url>
-    <url>
-      <loc>https://economizenaconta.com.br/politica-de-privacidade/</loc>
-      <lastmod>2026-12-21</lastmod>
-    </url>
-  </urlset>
+    <loc>https://economizenaconta.com.br/faq/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://economizenaconta.com.br/politica-de-privacidade/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://economizenaconta.com.br/parcerias-institucionais/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://economizenaconta.com.br/parcerias-institucionais/faq/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://economizenaconta.com.br/parcerias-institucionais/simulador/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+</urlset>

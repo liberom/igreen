@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { licensee } from '../../data/site';
+import { CATEGORY_RATES, CATEGORY_ORDER } from '../../lib/remuneration';
+---
+
+<BaseLayout
+  title="Calculadora interna de remuneração — uso do licenciado"
+  description="Ferramenta interna de simulação de GP e cashback. Não é página pública."
+  robots="noindex, nofollow"
+  schema={false}
+  showConsent={false}
+  showMetaPixel={false}
+  showAnalytics={false}
+>
+  <section class="section" style="padding-top:36px">
+    <div class="wrap" style="max-width:980px">
+      <div class="rem-warning" role="note">
+        <strong>Página interna de uso do licenciado ({licensee.name} — ID {licensee.id}).</strong>
+        Não divulgada, não indexada e fora do menu, do sitemap e do llms.txt. As taxas
+        por categoria e as hipóteses de cashback abaixo são material interno de apoio
+        (capturas da Academy em 11/12/2026) e <strong>não constituem oferta, promessa de
+        renda nem regra homologada</strong>. Não usar em proposta a instituição sem confirmação
+        escrita do Expansão.
+      </div>
+
+      <h1 style="margin-top:22px;font-size:clamp(1.5rem, 3vw, 2.1rem);font-weight:800;letter-spacing:-0.02em">
+        Calculadora interna de remuneração — Conexão Green
+      </h1>
+      <p class="inst-note" style="margin-top:8px">
+        Uso interno: calcula GP direta, GP com indicação de cliente e as duas hipóteses
+        divergentes de cashback, lado a lado, sem somar cenários.
+      </p>
+
+      <div class="simulator sim-individual" data-remuneracao style="margin-top:22px">
+        <form class="simulator__fields" data-rem-form novalidate>
+          <div class="simulator__field">
+            <label for="rem-p">Base comissionável mensal coletiva — P (R$)</label>
+            <div class="simulator__inputwrap">
+              <span class="simulator__prefix" aria-hidden="true">R$</span>
+              <input id="rem-p" data-input="p" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" />
+            </div>
+            <p class="simulator__hint">
+              Base mensal <strong>após o desconto</strong>, informada manualmente (estimada ou
+              obtida em consulta comercial). Não preencher a partir do valor total da conta nem
+              da base elegível do desconto. Sem base, o retorno fica indisponível.
+            </p>
+          </div>
+
+          <details class="sim-assisted" data-rem-assisted>
+            <summary>Calcular P a partir de unidades aptas × R</summary>
+            <p class="simulator__hint">
+              n_p = unidades efetivadas e aptas a gerar recorrência. R = base comissionável
+              mensal média por unidade, em reais.
+            </p>
+            <div class="sim-row2">
+              <div>
+                <label for="rem-np">Unidades aptas (n_p)</label>
+                <input id="rem-np" data-input="np" type="text" inputmode="numeric" autocomplete="off" placeholder="ex.: 100" />
+              </div>
+              <div>
+                <label for="rem-r">R por unidade (R$)</label>
+                <input id="rem-r" data-input="r" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 400,00" />
+              </div>
+            </div>
+            <p class="simulator__hint" style="margin-top:10px">
+              Opcional: calcular R = K × T × (1 − d). K = consumo contratado com a iGreen (kWh);
+              T = tarifa de <strong>comissionamento</strong> confirmada da oferta (R$/kWh, não a
+              tarifa de economia do consumidor); d = desconto ofertado (%).
+            </p>
+            <div class="sim-row2">
+              <div>
+                <label for="rem-k">K — consumo contratado (kWh)</label>
+                <input id="rem-k" data-input="k" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 1000" />
+              </div>
+              <div>
+                <label for="rem-t">T — tarifa de comissionamento (R$/kWh)</label>
+                <input id="rem-t" data-input="t" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 0,808070" />
+              </div>
+              <div>
+                <label for="rem-d">d — desconto ofertado (%)</label>
+                <input id="rem-d" data-input="d" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 10" />
+              </div>
+            </div>
+            <button type="button" class="btn btn--sm btn--ghost" data-rem-compute-r>Calcular R</button>
+            <button type="button" class="btn btn--sm btn--ghost" data-rem-compute-p>Usar P = n_p × R</button>
+            <p class="sim-feedback" data-rem-feedback role="status"></p>
+          </details>
+
+          <div class="simulator__field">
+            <label for="rem-cat">Categoria de bônus (A/B/C/D)</label>
+            <div class="simulator__inputwrap simulator__inputwrap--noprefix">
+              <select id="rem-cat" data-input="category">
+                <option value="">— selecione —</option>
+                {CATEGORY_ORDER.map((cat) => (
+                  <option value={cat}>{CATEGORY_RATES[cat].label}</option>
+                ))}
+              </select>
+            </div>
+            <p class="simulator__hint">
+              Categoria comercial da oferta (definida pelas condições locais), não pelo
+              percentual de desconto. Se desconhecida, deixe em branco: a tabela abaixo mostra
+              o intervalo A–D apenas como sensibilidade hipotética.
+            </p>
+          </div>
+
+          <div class="simulator__field">
+            <label for="rem-period">Período (meses)</label>
+            <div class="simulator__inputwrap simulator__inputwrap--noprefix">
+              <input id="rem-period" data-input="months" type="text" inputmode="numeric" autocomplete="off" value="12" />
+            </div>
+          </div>
+
+          <div class="sim-actions">
+            <button type="button" class="btn btn--sm btn--ghost" data-rem-reset>Limpar</button>
+            <p class="sim-feedback" data-rem-feedback-p role="status"></p>
+          </div>
+        </form>
+
+        <div class="simulator__results" aria-live="polite" aria-atomic="true" data-rem-results>
+          <div class="rem-warning" data-rem-missing>
+            Informe a base comissionável (P) para ver os valores. Sem categoria selecionada,
+            apenas o intervalo A–D da tabela é exibido — sem valor definitivo.
+          </div>
+
+          <div class="simulator__result" data-rem-card>
+            <span class="simulator__label">GP direta — não PRO (alternativa)</span>
+            <strong class="simulator__value" data-out="gpBase">—</strong>
+            <p class="sim-caption">P × taxa Base da categoria.</p>
+          </div>
+          <div class="simulator__result" data-rem-card>
+            <span class="simulator__label">GP direta — PRO (alternativa)</span>
+            <strong class="simulator__value" data-out="gpPro">—</strong>
+            <p class="sim-caption">P × taxa PRO da categoria. PRO Energia/PRO360 no mês anterior. Alternativa, não soma.</p>
+          </div>
+          <div class="simulator__result" data-rem-card>
+            <span class="simulator__label">GP do licenciado com indicação de cliente — não PRO</span>
+            <strong class="simulator__value" data-out="licBase">—</strong>
+            <p class="sim-caption">50% da GP correspondente à condição mensal.</p>
+          </div>
+          <div class="simulator__result" data-rem-card>
+            <span class="simulator__label">GP do licenciado com indicação de cliente — PRO</span>
+            <strong class="simulator__value" data-out="licPro">—</strong>
+            <p class="sim-caption">50% da GP PRO.</p>
+          </div>
+          <div class="simulator__result simulator__result--save" data-rem-card>
+            <span class="simulator__label">Cashback — hipótese M (manual: 50% do GP PRO)</span>
+            <strong class="simulator__value" data-out="cbM">—</strong>
+            <p class="sim-caption">
+              "Conexão Green — Regras de Comissionamento" / "Guia de Bônus e Regras":
+              cashback = 50% do GP PRO, inclusive quando o licenciado acima recebe metade do GP Base.
+            </p>
+          </div>
+          <div class="simulator__result" data-rem-card>
+            <span class="simulator__label">Cashback — hipótese A (atendimento: 50% do GP Base, não PRO)</span>
+            <strong class="simulator__value" data-out="cbA">—</strong>
+            <p class="sim-caption">
+              Resposta de atendimento (28/12/2026): cashback varia pelo status PRO/não PRO.
+              Para licenciado PRO as duas hipóteses coincidem.
+            </p>
+          </div>
+          <p class="simulator__note">
+            <strong>Divergência material não resolvida:</strong> as duas hipóteses de cashback
+            estão condicionadas à equivalência da base do cashback com a base do GP, o que não
+            foi confirmado de forma geral. Não usar valor definitivo para a entidade até
+            confirmação escrita do Expansão. Os valores do período (× meses) estão na tabela
+            abaixo. Disponibilidade para saque depende de ativação, adimplência e qualificação —
+            não projetada aqui.
+          </p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:34px;font-size:1.25rem;font-weight:800">Sensibilidade por categoria (mensal)</h2>
+      <div style="overflow-x:auto;margin-top:12px">
+        <table class="rem-table" data-rem-table>
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>GP direta Base</th>
+              <th>GP direta PRO</th>
+              <th>GP lic. indicação Base</th>
+              <th>GP lic. indicação PRO</th>
+              <th>Cashback hip. M</th>
+              <th>Cashback hip. A (não PRO)</th>
+            </tr>
+          </thead>
+          <tbody data-rem-tbody>
+            {CATEGORY_ORDER.map((cat) => (
+              <tr data-rem-row={cat}>
+                <td>{CATEGORY_RATES[cat].label}</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--neutral" style="margin-top:24px">
+        <strong>Legenda interna (não mostrar no simulador público):</strong> A, B, C e D são
+        categorias comerciais de bonificação da conexão, associadas à oferta e às condições
+        locais. A representa maior taxa GP, B intermediária, C reduzida e D menor; não
+        representam níveis de desconto nacionais, graduação nem qualificação PRO. PRO Energia
+        ou PRO360 no mês anterior duplica a GP Base de energia; não PRO recebe GP Base. PRO por
+        vertical vale para aquela vertical; PRO360 vale para todas. A comparação é simultânea e
+        nunca somada.
+      </div>
+
+      <div class="callout" style="margin-top:14px">
+        <strong>Pendências antes de qualquer proposta remunerada (validar com o Expansão por escrito):</strong>
+        (1) cashback Green é metade do GP PRO independentemente da qualificação (manual) ou
+        metade do GP aplicável no mês (atendimento)? A base monetária é a mesma do GP?
+        (2) PJ, associações e sindicatos podem aderir ao programa de cashback e divulgar link
+        institucional? (3) Resgate a partir de R$25 no iGreen Club: destino, conta bancária de
+        PJ, excedente, limite, validade, documentação e NF. (4) Acompanhamento agregado
+        disponível. (5) Inadimplência/estorno específicos para saldo do cliente.
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { parseNumberBR, formatBRL, roundMoney } from '../../lib/savings.ts';
+  import { remunerationFromBase, commissionableBaseFromKwh, CATEGORY_ORDER } from '../../lib/remuneration.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-remuneracao]');
+  if (root) {
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel);
+    const inputP = q<HTMLInputElement>('[data-input="p"]');
+    const inputNp = q<HTMLInputElement>('[data-input="np"]');
+    const inputR = q<HTMLInputElement>('[data-input="r"]');
+    const inputK = q<HTMLInputElement>('[data-input="k"]');
+    const inputT = q<HTMLInputElement>('[data-input="t"]');
+    const inputD = q<HTMLInputElement>('[data-input="d"]');
+    const inputCat = q<HTMLSelectElement>('[data-input="category"]');
+    const inputMonths = q<HTMLInputElement>('[data-input="months"]');
+    const feedback = q<HTMLElement>('[data-rem-feedback]');
+    const feedbackP = q<HTMLElement>('[data-rem-feedback-p]');
+    const missing = q<HTMLElement>('[data-rem-missing]');
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-rem-card]'));
+    // a tabela fica fora do bloco [data-remuneracao], então busca no documento
+    const tbody = document.querySelector<HTMLElement>('[data-rem-tbody]');
+    const outs: Record<string, HTMLElement | null> = {
+      gpBase: q('[data-out="gpBase"]'),
+      gpPro: q('[data-out="gpPro"]'),
+      licBase: q('[data-out="licBase"]'),
+      licPro: q('[data-out="licPro"]'),
+      cbM: q('[data-out="cbM"]'),
+      cbA: q('[data-out="cbA"]'),
+    };
+
+    function setOut(key: string, text: string) {
+      const el = outs[key];
+      if (el) el.textContent = text;
+    }
+
+    function renderTable(p: number | null, category: string, months: number) {
+      if (!tbody) return;
+      CATEGORY_ORDER.forEach((cat) => {
+        const row = tbody.querySelector<HTMLElement>(`[data-rem-row="${cat}"]`);
+        if (!row) return;
+        const cells = Array.from(row.querySelectorAll('td'));
+        if (p === null || p <= 0) {
+          cells.slice(1).forEach((cell) => { cell.textContent = '—'; });
+          return;
+        }
+        const r = remunerationFromBase({ commissionableBase: p, category: cat, months });
+        const values = [r.gpDirectBase, r.gpDirectPro, r.gpLicensedBase, r.gpLicensedPro, r.cashbackHypothesisM, r.cashbackHypothesisANonPro];
+        cells.slice(1).forEach((cell, i) => { cell.textContent = formatBRL(values[i]); });
+        row.style.fontWeight = cat === category ? '800' : '';
+        row.style.background = cat === category ? 'var(--brand-soft)' : '';
+      });
+    }
+
+    function render() {
+      const p = parseNumberBR(inputP?.value ?? '');
+      const category = inputCat?.value ?? '';
+      const months = Math.max(1, Math.min(12, Math.floor(parseNumberBR(inputMonths?.value ?? '12') ?? 12) || 12));
+      const hasP = p !== null && p > 0;
+
+      if (missing) missing.hidden = hasP;
+      cards.forEach((card) => { card.hidden = !(hasP && category !== ''); });
+
+      if (!hasP || category === '') {
+        Object.keys(outs).forEach((key) => setOut(key, '—'));
+      } else {
+        const r = remunerationFromBase({ commissionableBase: p, category: category as 'A', months });
+        setOut('gpBase', formatBRL(r.gpDirectBase));
+        setOut('gpPro', formatBRL(r.gpDirectPro));
+        setOut('licBase', formatBRL(r.gpLicensedBase));
+        setOut('licPro', formatBRL(r.gpLicensedPro));
+        setOut('cbM', formatBRL(r.cashbackHypothesisM));
+        setOut('cbA', formatBRL(r.cashbackHypothesisANonPro));
+      }
+
+      renderTable(p, category, months);
+    }
+
+    q<HTMLButtonElement>('[data-rem-compute-r]')?.addEventListener('click', () => {
+      const k = parseNumberBR(inputK?.value ?? '');
+      const t = parseNumberBR(inputT?.value ?? '');
+      const d = parseNumberBR(inputD?.value ?? '');
+      if (k === null || t === null || d === null || d < 0 || d > 100) {
+        if (feedback) feedback.textContent = 'Preencha K, T e d (d entre 0 e 100%) para calcular R.';
+        return;
+      }
+      const r = commissionableBaseFromKwh(k, t, d);
+      if (inputR) inputR.value = String(roundMoney(r)).replace('.', ',');
+      if (feedback) feedback.textContent = '';
+    });
+
+    q<HTMLButtonElement>('[data-rem-compute-p]')?.addEventListener('click', () => {
+      const np = parseNumberBR(inputNp?.value ?? '');
+      const r = parseNumberBR(inputR?.value ?? '');
+      if (np === null || r === null || np < 0 || r < 0) {
+        if (feedback) feedback.textContent = 'Preencha n_p e R para calcular P.';
+        return;
+      }
+      const p = np * r;
+      if (inputP) inputP.value = String(roundMoney(p)).replace('.', ',');
+      if (feedback) feedback.textContent = 'P preenchido com n_p × R. Confira a nota fiscal e a base antes de usar.';
+      render();
+    });
+
+    q<HTMLButtonElement>('[data-rem-reset]')?.addEventListener('click', () => {
+      [inputP, inputNp, inputR, inputK, inputT, inputD].forEach((input) => { if (input) input.value = ''; });
+      if (inputCat) inputCat.value = '';
+      if (inputMonths) inputMonths.value = '12';
+      if (feedback) feedback.textContent = '';
+      if (feedbackP) feedbackP.textContent = '';
+      render();
+      inputP?.focus();
+    });
+
+    [inputP, inputCat, inputMonths].forEach((input) => {
+      input?.addEventListener('input', render);
+      input?.addEventListener('change', render);
+    });
+
+    render();
+  }
+</script>

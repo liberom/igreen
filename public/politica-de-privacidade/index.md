@@ -6,7 +6,7 @@ Versão final 1.0 · Atualizada em 21/12/2026
 
 Este é um site independente, operado por um licenciado autorizado da iGreen Energy. Não é um site oficial da iGreen Energy e não possui distinção comercial, nominal, visual ou linguística com o site oficial.
 
-Este site é operado por Vinicius Libero Moreira, Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. — CNPJ 64.250.012/0001-57. A Villa é a controladora dos dados tratados por este site.
+Este site é operado por Vinícius Líbero Moreira, Licenciado Autorizado iGreen Energy (ID 197608), por meio da Villa Representações Ltda. — CNPJ 64.250.012/0001-57. A Villa é a controladora dos dados tratados por este site.
 
 A iGreen Energia Comércio e Serviços LTDA, CNPJ 44.159.238/0001-30, tem a matriz em R. Marfim, 265 — Jaraguá, Uberlândia/MG, 38413-072. A iGreen é a empresa que fornece o serviço e emite o contrato e os boletos. No contexto da contratação, a iGreen trata os dados dela conforme a contratação e a política de privacidade oficial.
 
@@ -61,7 +61,7 @@ A hospedagem utiliza HTTPS. Medidas como minimização de dados, controle de ace
 
 Titulares podem exercer direitos de acesso, correção, anonimização, bloqueio, eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento, quando aplicável. O canal atual é o WhatsApp abaixo; um canal por e-mail será implementado posteriormente.
 
-WhatsApp: 55 21 73040623. A iGreen também publica política de privacidade em igreenenergy.com.br.
+WhatsApp: (31) 97304-0623 — https://wa.me/5531973040623. A iGreen também publica política de privacidade em igreenenergy.com.br.
 
 ## Qualificação e limitações
 

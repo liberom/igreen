@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { links, parceriasRoutes, contact, licensee } from '../../data/site';
+import { parceriasFaqPreview, parceriasFaqCount } from '../../data/parcerias';
+---
+
+<BaseLayout
+  title="Parcerias institucionais | Economize na Conta"
+  description="Conheça uma proposta de benefício em energia para associações, sindicatos e instituições, com atendimento dedicado e possibilidade de economia para seus membros."
+  breadcrumbs={[
+    { name: 'Início', href: '/' },
+    { name: 'Parcerias institucionais', href: '/parcerias-institucionais' },
+  ]}
+>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="kicker">Parcerias institucionais</p>
+      <h1 class="hero__title">
+        Transforme energia em um <em>benefício</em> para sua instituição e seus membros.
+      </h1>
+      <p class="hero__sub">
+        Uma proposta de parceria para ampliar o acesso à economia na conta de luz e à energia
+        renovável, com atendimento dedicado e sem necessidade de instalar placas solares na
+        modalidade de assinatura.
+      </p>
+      <div class="hero__cta">
+        <a
+          class="btn btn--primary"
+          href={links.whatsappInstitucional}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Conversar sobre uma parceria</a>
+        <a class="btn btn--ghost-light" href={parceriasRoutes.simulador}>
+          Simular a economia coletiva
+        </a>
+      </div>
+      <p class="inst-note" style="color:var(--ink-dark-2)">
+        Para associações, sindicatos, entidades de classe e outras instituições.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Por que oferecer esse benefício?</p>
+        <h2 class="section__title">Valor para a instituição. <em>Economia</em> para quem ela representa.</h2>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card">
+          <div class="card__icon"><Icon name="users" /></div>
+          <h3>Benefício para os membros</h3>
+          <p>
+            Possibilidade de reduzir a despesa com energia de quem atende aos critérios da
+            solução, sem obras e sem instalação de placas na modalidade de assinatura.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card__icon"><Icon name="building" /></div>
+          <h3>Fortalecimento da instituição</h3>
+          <p>
+            Ampliar o portfólio de benefícios e criar oportunidades de engajamento com
+            associados, filiados e colaboradores.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card__icon"><Icon name="leaf" /></div>
+          <h3>Sustentabilidade na prática</h3>
+          <p>
+            Facilitar o acesso à energia de fonte renovável via geração compartilhada, conforme
+            modalidade e disponibilidade.
+          </p>
+        </article>
+      </div>
+
+      <p class="callout callout--neutral">
+        A depender do modelo adotado e das condições do programa, a parceria também pode gerar
+        retorno financeiro por indicações elegíveis. As regras são avaliadas em reunião, sem
+        compromisso.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Como funciona</p>
+        <h2 class="section__title">Como funciona a <em>energia por assinatura</em></h2>
+      </div>
+
+      <ol class="flow" style="list-style:none;padding:0">
+        <li class="flow__step">
+          <span class="flow__num">1</span>
+          <h3>Geração renovável</h3>
+          <p>Usinas solares parceiras produzem energia limpa e renovável.</p>
+        </li>
+        <li class="flow__step">
+          <span class="flow__num">2</span>
+          <h3>Créditos de energia</h3>
+          <p>A energia é injetada na rede e convertida em créditos de energia.</p>
+        </li>
+        <li class="flow__step">
+          <span class="flow__num">3</span>
+          <h3>Compensação na conta</h3>
+          <p>Os créditos são compensados na unidade consumidora elegível.</p>
+        </li>
+      </ol>
+
+      <p class="lead" style="margin-top:24px">
+        A modalidade de assinatura permite o acesso a créditos de energia, sem instalar placas
+        solares no imóvel. A distribuidora continua responsável pelo fornecimento e pela rede.
+        O benefício depende da análise da unidade consumidora, das condições da oferta e da
+        disponibilidade. A contratação pode gerar cobrança da distribuidora e cobrança do
+        serviço contratado; não confundir desconto com isenção da conta.
+      </p>
+      <p class="inst-note">
+        Sem investimento em instalação, sem obras e sem taxa de adesão à modalidade de
+        assinatura, quando aplicável às condições da oferta vigente. A cobrança pelo serviço
+        existe; não confundir ausência de taxa de adesão com energia grátis.
+      </p>
+      <p style="margin-top:16px">
+        <a class="sim-link" href="/energia-por-assinatura">Saiba mais sobre energia por assinatura →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Formas de colaboração</p>
+        <h2 class="section__title">Uma parceria adaptada à <em>realidade</em> da instituição.</h2>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card">
+          <span class="flow__num">1</span>
+          <h3>Divulgação do benefício</h3>
+          <p>
+            A organização divulga a oportunidade aos membros; Vinícius conduz o atendimento.
+            Não há remuneração por mera divulgação.
+          </p>
+        </article>
+        <article class="card">
+          <span class="flow__num">2</span>
+          <h3>Cliente e indicação</h3>
+          <p>
+            Avaliar se a organização pode participar do programa como cliente PJ e utilizar seu
+            próprio link de indicação em divulgação aos membros. A possibilidade de cashback está
+            sujeita às regras vigentes, à elegibilidade e à autorização institucional e da
+            iGreen. Esta modalidade depende de validação prévia.
+          </p>
+        </article>
+        <article class="card">
+          <span class="flow__num">3</span>
+          <h3>Atuação licenciada</h3>
+          <p>
+            Uma pessoa ou estrutura autorizada pode avaliar o licenciamento, separado da adesão
+            como cliente, sujeito a contrato, custos, regras e aprovação institucional. Comissões
+            não são garantidas e não equivalem automaticamente a receita da organização.
+          </p>
+        </article>
+      </div>
+
+      <p class="lead" style="margin-top:24px">
+        Não há obrigação de licenciamento para funcionar. Recomenda-se um ponto focal interno
+        responsável pela comunicação e pelo acompanhamento da parceria, mesmo na modalidade de
+        simples divulgação. Uma pessoa licenciada internamente pode ser avaliada em etapa
+        posterior.
+      </p>
+
+      <div class="callout">
+        <strong>Atenção:</strong> no caso de entidades públicas, restrições estatutárias,
+        conflitos de interesse ou impedimentos regulatórios, utiliza-se apenas a modalidade de
+        divulgação sem remuneração até análise e autorização competentes. Não há vantagem
+        pessoal a dirigente ou servidor em troca de aprovação, acesso à base ou divulgação, e a
+        parceria não é publicada antes da aprovação institucional.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Implantação</p>
+        <h2 class="section__title">Como a parceria sai do <em>papel</em></h2>
+      </div>
+
+      <ol class="steps">
+        <li class="steps__item">
+          <span class="steps__num">1</span>
+          <h3>Reunião inicial</h3>
+          <p>Entender a instituição, seu público e suas necessidades.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__num">2</span>
+          <h3>Validação do modelo</h3>
+          <p>Definir a forma de colaboração, a elegibilidade, os termos e as aprovações.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__num">3</span>
+          <h3>Ponto focal e materiais</h3>
+          <p>Definir um ponto focal e entregar os materiais de comunicação aprovados.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__num">4</span>
+          <h3>Divulgação autorizada</h3>
+          <p>Divulgar o benefício, atender os interessados e encaminhar ao canal oficial da iGreen.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__num">5</span>
+          <h3>Acompanhamento</h3>
+          <p>Acompanhar os resultados nos limites dos dados e relatórios disponibilizados e das permissões aplicáveis.</p>
+        </li>
+      </ol>
+
+      <p class="inst-note">
+        O acompanhamento é combinado na implantação. Não há promessa de integração de dados,
+        portal, dashboard, periodicidade ou relatório detalhado.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--center">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Simulador</p>
+        <h2 class="section__title">Qual economia a sua base de membros <em>poderia gerar?</em></h2>
+        <p class="section__sub">
+          Estime um cenário de adesão e economia coletiva, sem informar nomes, CPF, dados de
+          contato ou enviar contas de luz.
+        </p>
+      </div>
+      <div class="hero__cta" style="justify-content:center">
+        <a class="btn btn--primary" href={parceriasRoutes.simulador}>Fazer simulação coletiva</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Credibilidade</p>
+        <h2 class="section__title">Conheça a <em>iGreen Energy</em></h2>
+      </div>
+      <p class="lead" style="max-width:760px">
+        A iGreen Energy atua no acesso a soluções de energia e recebeu investimento da Comerc
+        Energia, integrante do Grupo Vibra (antiga BR Distribuidora).
+      </p>
+      <p style="margin-top:16px">
+        <a class="sim-link" href="/sobre-a-igreen">Sobre a iGreen →</a>
+        &nbsp;·&nbsp;
+        <a class="sim-link" href="https://apn.igreenenergy.com.br/" target="_blank" rel="noopener noreferrer">Apresentação oficial da iGreen →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas">
+    <div class="wrap" style="max-width:840px">
+      <div class="section__head">
+        <p class="kicker kicker--light">Dúvidas</p>
+        <h2 class="section__title">Perguntas <em>frequentes</em></h2>
+      </div>
+      <Faq groups={parceriasFaqPreview} />
+      <p style="margin-top:18px">
+        <a class="sim-link" href={`${parceriasRoutes.faq}#perguntas`}>
+          Ver todas as {parceriasFaqCount} perguntas sobre parcerias institucionais →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="contato">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker">Próximo passo</p>
+        <h2 class="section__title">Vamos avaliar a melhor <em>modalidade</em> para sua instituição?</h2>
+        <p class="section__sub">
+          Agende uma conversa sem compromisso para entender as possibilidades, esclarecer
+          dúvidas e definir os próximos passos.
+        </p>
+      </div>
+      <div class="hero__cta">
+        <a
+          class="btn btn--primary"
+          href={links.whatsappInstitucional}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Agendar uma conversa</a>
+        <a class="btn btn--ghost-light" href={contact.emailUrl}>Enviar e-mail</a>
+      </div>
+      <div class="inst-contact">
+        <p><strong>{licensee.name}</strong> | {licensee.role} — ID {licensee.id}</p>
+        <p>
+          WhatsApp: <a href={links.whatsappInstitucional} target="_blank" rel="noopener noreferrer">{contact.phoneDisplay}</a>
+          &nbsp;·&nbsp;
+          E-mail: <a href={contact.emailUrl}>{contact.email}</a>
+        </p>
+        <p>
+          Este site é operado por um licenciado autorizado iGreen Energy e não é um canal
+          corporativo oficial da iGreen Energy.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

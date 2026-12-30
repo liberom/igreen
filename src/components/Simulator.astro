@@ -1,97 +1,392 @@
 ---
+import { links } from '../data/site';
+import {
+  SIM_DISCOUNTS,
+  DEFAULT_DISCOUNT,
+  DEFAULT_ELIGIBLE_BASE,
+  DEFAULT_KWH,
+  DEFAULT_TARIFF,
+} from '../lib/savings';
+
 interface Props {
-  discount?: number;
-  dark?: boolean;
   id?: string;
+  dark?: boolean;
 }
 
-const { discount = 0.2, dark = false, id = 'sim-bill' } = Astro.props;
-const pct = Math.round(discount * 100);
+const { id = 'sim-bill', dark = false } = Astro.props;
+const uid = (name: string) => `${id}-${name}`;
+const whatsappHref = links.elegibilidade;
 ---
-<div class:list={['simulator', { 'simulator--dark': dark }]} data-simulator data-discount={discount}>
-  <div class="simulator__field">
-    <label for={id}>Valor médio da sua conta de luz (R$)</label>
-    <div class="simulator__inputwrap">
-      <span class="simulator__prefix" aria-hidden="true">R$</span>
-      <input id={id} name="bill" type="number" inputmode="decimal" min="0" step="any" placeholder="0,00" autocomplete="off" />
-    </div>
-    <div class="simulator__presets">
-      <button type="button" data-preset="300">Casa · R$ 300</button>
-      <button type="button" data-preset="800">Empresa · R$ 800</button>
-      <button type="button" data-preset="1500">Condomínio · R$ 1.500</button>
-    </div>
-    <p class="simulator__hint">Simulação com {pct}% de desconto sobre o valor da fatura.</p>
-  </div>
 
-  <div class="simulator__results" aria-live="polite">
-    <div class="simulator__result">
-      <span class="simulator__label">Você paga</span>
-      <strong class="simulator__value" data-out="pay">R$ 0,00</strong>
+<div
+  class:list={['simulator', 'sim-individual', { 'simulator--dark': dark }]}
+  data-simulador-individual
+  data-default-base={DEFAULT_ELIGIBLE_BASE}
+  data-default-discount={DEFAULT_DISCOUNT}
+  data-default-kwh={DEFAULT_KWH}
+  data-default-tariff={DEFAULT_TARIFF}
+>
+  <form class="simulator__fields" data-sim-form novalidate>
+    <fieldset class="sim-modes">
+      <legend>Calcular em</legend>
+      <label class="sim-mode">
+        <input type="radio" name={uid('mode')} value="brl" checked data-mode-input />
+        <span>Reais (R$)</span>
+      </label>
+      <label class="sim-mode">
+        <input type="radio" name={uid('mode')} value="kwh" data-mode-input />
+        <span>kWh</span>
+      </label>
+    </fieldset>
+
+    <!-- Modo R$ -->
+    <div class="simulator__field" data-panel="brl">
+      <label for={uid('base')}>Base elegível média por mês (R$)</label>
+      <div class="simulator__inputwrap">
+        <span class="simulator__prefix" aria-hidden="true">R$</span>
+        <input
+          id={uid('base')}
+          data-input="base"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value={DEFAULT_ELIGIBLE_BASE}
+          aria-describedby={uid('base-hint')}
+        />
+      </div>
+      <p class="simulator__hint" id={uid('base-hint')}>
+        Use o valor médio mensal sobre o qual o desconto poderá incidir. Nem todos os
+        componentes da fatura são necessariamente elegíveis.
+      </p>
+
+      <details class="sim-assisted" data-assisted>
+        <summary>Não sabe a base elegível?</summary>
+        <p class="simulator__hint">
+          Informe o valor total da conta e a porcentagem que você estima ser elegível.
+          O resultado é uma aproximação.
+        </p>
+        <div class="sim-row2">
+          <div>
+            <label for={uid('total')}>Valor total da conta (R$)</label>
+            <input
+              id={uid('total')}
+              data-input="total"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="0,00"
+            />
+          </div>
+          <div>
+            <label for={uid('eligible-pct')}>Parcela elegível estimada (%)</label>
+            <input
+              id={uid('eligible-pct')}
+              data-input="eligiblePct"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="ex.: 75"
+            />
+          </div>
+        </div>
+        <button type="button" class="btn btn--sm btn--ghost" data-apply-assisted>
+          Usar esta base
+        </button>
+        <p class="sim-feedback" data-feedback-assisted role="status"></p>
+      </details>
     </div>
+
+    <!-- Modo kWh -->
+    <div class="simulator__field" data-panel="kwh" hidden>
+      <label for={uid('kwh')}>Consumo elegível médio (kWh por mês)</label>
+      <div class="simulator__inputwrap simulator__inputwrap--noprefix">
+        <input
+          id={uid('kwh')}
+          data-input="kwh"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value={DEFAULT_KWH}
+          aria-describedby={uid('kwh-hint')}
+        />
+      </div>
+      <label for={uid('tariff')} class="sim-second-label">Valor do kWh na sua conta (R$)</label>
+      <div class="simulator__inputwrap simulator__inputwrap--plain">
+        <span class="simulator__prefix" aria-hidden="true">R$</span>
+        <input
+          id={uid('tariff')}
+          data-input="tariff"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          value="0,95"
+          aria-describedby={uid('kwh-hint')}
+        />
+      </div>
+      <p class="simulator__hint" id={uid('kwh-hint')}>
+        O valor do kWh é um exemplo — ajuste com o valor da sua conta. Dica: divida o
+        total da conta pelos kWh consumidos para obter a média.
+      </p>
+    </div>
+
+    <div class="simulator__field">
+      <label id={uid('disc-label')}>Desconto hipotético</label>
+      <div class="sim-discounts" role="group" aria-labelledby={uid('disc-label')} data-discounts>
+        {SIM_DISCOUNTS.map((value) => (
+          <button
+            type="button"
+            class:list={['sim-discount', { 'is-active': value === DEFAULT_DISCOUNT }]}
+            data-discount={value}
+            aria-pressed={value === DEFAULT_DISCOUNT ? 'true' : 'false'}
+          >
+            {value}%
+          </button>
+        ))}
+      </div>
+      <p class="simulator__hint">
+        Hipótese de cálculo, não é oferta. Percentuais maiores costumam valer só em
+        faixas de consumo mais altas e em algumas distribuidoras, conforme as condições
+        vigentes.
+      </p>
+    </div>
+
+    <div class="sim-actions">
+      <button type="button" class="btn btn--sm btn--ghost" data-reset>Restaurar valores</button>
+      <p class="sim-feedback" data-feedback-input role="status"></p>
+    </div>
+  </form>
+
+  <div class="simulator__results" aria-live="polite" aria-atomic="true" data-results>
     <div class="simulator__result simulator__result--save">
-      <span class="simulator__label">Você economiza</span>
-      <strong class="simulator__value" data-out="save">R$ 0,00</strong>
+      <span class="simulator__label">Economia estimada por mês</span>
+      <strong class="simulator__value" data-out="monthly">R$ 0,00</strong>
+      <p class="sim-caption" data-out="detail"></p>
     </div>
     <div class="simulator__result">
       <span class="simulator__label">Economia em 12 meses</span>
       <strong class="simulator__value" data-out="year">R$ 0,00</strong>
     </div>
-  </div>
+    <div class="simulator__result" data-comparison hidden>
+      <span class="simulator__label">Conta total estimada no cenário</span>
+      <strong class="simulator__value" data-out="comparison">R$ 0,00</strong>
+      <p class="sim-caption" data-out="comparison-detail"></p>
+    </div>
 
-  <p class="simulator__note">
-    * Exemplo ilustrativo com {pct}% de desconto sobre o valor da fatura. O desconto varia por estado e
-    distribuidora. Consulte as condições.
-  </p>
+    <p class="simulator__note">
+      Simulação ilustrativa. Não é oferta nem garantia de economia. Valores dependem da
+      elegibilidade, consumo, condições comerciais, disponibilidade, compensação de
+      créditos e permanência. A base de desconto pode não corresponder ao valor total da
+      fatura. Não há envio dos valores informados para nenhum cadastro.
+    </p>
+
+    <div class="sim-cta">
+      <a
+        class="btn btn--primary"
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-wa-link
+      >Consultar minha elegibilidade</a>
+      <a class="btn btn--ghost" href={links.cadastroMin} target="_blank" rel="noopener noreferrer">
+        Acessar cadastro oficial iGreen
+      </a>
+      <a class="sim-link" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}parcerias-institucionais/simulador`}>
+        Quer estimar a economia de um grupo? Simular economia de uma instituição
+      </a>
+    </div>
+  </div>
 </div>
 
 <script>
-  const root = document.querySelector('[data-simulator]');
+  import { economyFromBase, baseFromKwh, parseNumberBR, formatBRL, eligibleBaseFromTotal } from '../lib/savings.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-simulador-individual]');
   if (root) {
-    const discount = Number(root.getAttribute('data-discount') || '0.2');
-    const input = root.querySelector('input[name="bill"]');
-    const outPay = root.querySelector('[data-out="pay"]');
-    const outSave = root.querySelector('[data-out="save"]');
-    const outYear = root.querySelector('[data-out="year"]');
-    const format = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-    const presetButtons = Array.from(root.querySelectorAll('[data-preset]'));
+    const form = root.querySelector<HTMLFormElement>('[data-sim-form]');
+    const modeInputs = Array.from(root.querySelectorAll<HTMLInputElement>('[data-mode-input]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const discounts = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-discount]'));
+    const inputBase = root.querySelector<HTMLInputElement>('[data-input="base"]');
+    const inputKwh = root.querySelector<HTMLInputElement>('[data-input="kwh"]');
+    const inputTariff = root.querySelector<HTMLInputElement>('[data-input="tariff"]');
+    const inputTotal = root.querySelector<HTMLInputElement>('[data-input="total"]');
+    const inputPct = root.querySelector<HTMLInputElement>('[data-input="eligiblePct"]');
+    const outMonthly = root.querySelector<HTMLElement>('[data-out="monthly"]');
+    const outYear = root.querySelector<HTMLElement>('[data-out="year"]');
+    const outDetail = root.querySelector<HTMLElement>('[data-out="detail"]');
+    const outComparison = root.querySelector<HTMLElement>('[data-out="comparison"]');
+    const outComparisonDetail = root.querySelector<HTMLElement>('[data-out="comparison-detail"]');
+    const comparisonBox = root.querySelector<HTMLElement>('[data-comparison]');
+    const feedbackInput = root.querySelector<HTMLElement>('[data-feedback-input]');
+    const feedbackAssisted = root.querySelector<HTMLElement>('[data-feedback-assisted]');
+    const applyAssisted = root.querySelector<HTMLButtonElement>('[data-apply-assisted]');
+    const resetButton = root.querySelector<HTMLButtonElement>('[data-reset]');
+    const waLink = root.querySelector<HTMLAnchorElement>('[data-wa-link]');
+    const assisted = root.querySelector<HTMLDetailsElement>('[data-assisted]');
+    const results = root.querySelector<HTMLElement>('[data-results]');
+
+    const defaults = {
+      base: root.dataset.defaultBase ?? '150',
+      discount: Number(root.dataset.defaultDiscount ?? '20'),
+      kwh: root.dataset.defaultKwh ?? '300',
+      tariff: root.dataset.defaultTariff ?? '0.95',
+    };
+    const waUrl = waLink?.getAttribute('href') ?? '';
+
+    let discount = defaults.discount;
+    /** Estado do modo assistido (total + parcela elegível) quando aplicado. */
+    let assistedState: { total: number; pct: number } | null = null;
+
+    const currentMode = () => (modeInputs.find((i) => i.checked)?.value ?? 'brl') as 'brl' | 'kwh';
+
+    function setOutputs(values: { monthly: string; year: string; detail: string }) {
+      if (outMonthly) outMonthly.textContent = values.monthly;
+      if (outYear) outYear.textContent = values.year;
+      if (outDetail) outDetail.textContent = values.detail;
+    }
+
+    function clearComparison() {
+      assistedState = null;
+      if (comparisonBox) comparisonBox.hidden = true;
+    }
 
     function render() {
-      const value = Number(input.value);
-      if (!Number.isFinite(value) || value <= 0) {
-        outPay.textContent = format.format(0);
-        outSave.textContent = format.format(0);
-        outYear.textContent = format.format(0);
-        root.setAttribute('data-empty', '');
+      const mode = currentMode();
+      let base: number | null = null;
+      let detail = '';
+      let invalid = false;
+
+      if (mode === 'brl') {
+        const rawBase = inputBase?.value ?? '';
+        const parsed = parseNumberBR(rawBase);
+        if (parsed === null && rawBase.trim() !== '') invalid = true;
+        if (parsed !== null && parsed > 0) {
+          base = parsed;
+          detail = `Base elegível de ${formatBRL(parsed)} com desconto hipotético de ${discount}%.`;
+          if (assistedState) {
+            detail = `${assistedState.pct.toLocaleString('pt-BR')}% de ${formatBRL(assistedState.total)} = ${formatBRL(parsed)} elegíveis, com desconto hipotético de ${discount}%.`;
+          }
+        }
+      } else {
+        const kWh = parseNumberBR(inputKwh?.value ?? '');
+        const tariff = parseNumberBR(inputTariff?.value ?? '');
+        if ((kWh === null && (inputKwh?.value ?? '').trim() !== '') ||
+            (tariff === null && (inputTariff?.value ?? '').trim() !== '')) {
+          invalid = true;
+        }
+        if (kWh !== null && tariff !== null && kWh > 0 && tariff > 0) {
+          base = baseFromKwh(kWh, tariff);
+          detail = `${kWh.toLocaleString('pt-BR')} kWh × ${formatBRL(tariff)}/kWh = ${formatBRL(base)} de base elegível, com desconto hipotético de ${discount}%.`;
+        }
+      }
+
+      if (feedbackInput) {
+        feedbackInput.textContent = invalid ? 'Digite um valor numérico válido.' : '';
+      }
+
+      if (base === null || base <= 0) {
+        setOutputs({ monthly: invalid ? '—' : formatBRL(0), year: invalid ? '—' : formatBRL(0), detail: '' });
+        results?.classList.toggle('is-invalid', invalid);
         return;
       }
-      root.removeAttribute('data-empty');
-      const save = value * discount;
-      outPay.textContent = format.format(value - save);
-      outSave.textContent = format.format(save);
-      outYear.textContent = format.format(save * 12);
+
+      results?.classList.remove('is-invalid');
+      const result = economyFromBase(base, discount, 12);
+      setOutputs({
+        monthly: formatBRL(result.monthly),
+        year: formatBRL(result.period),
+        detail,
+      });
+
+      if (assistedState && mode === 'brl' && comparisonBox && outComparison && outComparisonDetail) {
+        comparisonBox.hidden = false;
+        outComparison.textContent = formatBRL(Math.max(0, assistedState.total - result.monthly));
+        outComparisonDetail.textContent = `Total informado de ${formatBRL(assistedState.total)} menos a economia estimada. Aproximação — não representa cobranças reais.`;
+      } else if (comparisonBox) {
+        comparisonBox.hidden = true;
+      }
     }
 
-    function selectPreset(button) {
-      presetButtons.forEach((item) => item.classList.remove('is-active'));
-      button.classList.add('is-active');
+    let renderTimer: number | undefined;
+    function scheduleRender() {
+      // debounce curto: atualiza sem anunciar cada tecla no aria-live
+      window.clearTimeout(renderTimer);
+      renderTimer = window.setTimeout(render, 350);
     }
 
-    input.addEventListener('input', render);
+    function setMode(mode: 'brl' | 'kwh') {
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== mode;
+      });
+      clearComparison();
+      render();
+    }
 
-    presetButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        input.value = button.getAttribute('data-preset') || '';
-        selectPreset(button);
-        render();
-        input.focus();
+    function setDiscount(value: number) {
+      discount = value;
+      discounts.forEach((button) => {
+        const active = Number(button.dataset.discount) === value;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      render();
+    }
+
+    function reset() {
+      if (inputBase) inputBase.value = defaults.base;
+      if (inputKwh) inputKwh.value = defaults.kwh;
+      if (inputTariff) inputTariff.value = defaults.tariff.replace('.', ',');
+      if (inputTotal) inputTotal.value = '';
+      if (inputPct) inputPct.value = '';
+      if (feedbackAssisted) feedbackAssisted.textContent = '';
+      if (assisted) assisted.open = false;
+      clearComparison();
+      setDiscount(defaults.discount);
+      modeInputs.forEach((input) => { input.checked = input.value === 'brl'; });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== 'brl'; });
+      render();
+      inputBase?.focus();
+    }
+
+    modeInputs.forEach((input) =>
+      input.addEventListener('change', () => {
+        if (input.checked) setMode(input.value as 'brl' | 'kwh');
+      }),
+    );
+
+    [inputBase, inputKwh, inputTariff].forEach((input) => {
+      input?.addEventListener('input', () => {
+        if (input === inputBase) clearComparison();
+        scheduleRender();
       });
     });
 
-    const initial = presetButtons.find((item) => item.getAttribute('data-preset') === '300') || presetButtons[0];
-    if (initial) {
-      input.value = initial.getAttribute('data-preset') || '';
-      selectPreset(initial);
-    }
+    discounts.forEach((button) =>
+      button.addEventListener('click', () => setDiscount(Number(button.dataset.discount))),
+    );
+
+    applyAssisted?.addEventListener('click', () => {
+      const total = parseNumberBR(inputTotal?.value ?? '');
+      const pct = parseNumberBR(inputPct?.value ?? '');
+      if (total === null || total <= 0) {
+        if (feedbackAssisted) feedbackAssisted.textContent = 'Informe o valor total da conta.';
+        return;
+      }
+      if (pct === null || pct <= 0 || pct > 100) {
+        if (feedbackAssisted) feedbackAssisted.textContent = 'Informe a parcela elegível estimada, entre 0 e 100%.';
+        return;
+      }
+      if (feedbackAssisted) feedbackAssisted.textContent = '';
+      assistedState = { total, pct };
+      if (inputBase) inputBase.value = String(Math.round(eligibleBaseFromTotal(total, pct) * 100) / 100).replace('.', ',');
+      render();
+    });
+
+    resetButton?.addEventListener('click', reset);
+    form?.addEventListener('submit', (event) => event.preventDefault());
+
+    // mantém o link do WhatsApp sem dados da simulação (assunto genérico)
+    if (waLink && waUrl) waLink.href = waUrl;
 
     render();
   }

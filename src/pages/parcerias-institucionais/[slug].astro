@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { links, contact, licensee } from '../../data/site';
+import { getPublishablePartners, isValidRegistrationUrl, type PartnerPage } from '../../data/partners';
+
+export function getStaticPaths() {
+  return getPublishablePartners().map((partner) => ({
+    params: { slug: partner.slug },
+    props: { partner },
+  }));
+}
+
+interface Props {
+  partner: PartnerPage;
+}
+
+const { partner } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const hasValidRegistration =
+  Boolean(partner.registrationUrl) &&
+  partner.referralAttributionVerified &&
+  isValidRegistrationUrl(partner.registrationUrl ?? '');
+const showContact = partner.contactEnabled;
+const showLogo = Boolean(partner.logoAsset) && partner.hasAuthorizedBrandUse;
+
+const consumerFaq = [
+  {
+    title: 'Dúvidas sobre a energia por assinatura',
+    items: [
+      {
+        q: 'É preciso instalar placas solares ou fazer obras?',
+        a: 'Na modalidade de energia por assinatura, não é necessário instalar placas no imóvel nem realizar obras. Outras soluções de geração própria têm condições diferentes.',
+      },
+      {
+        q: 'O desconto é garantido?',
+        a: 'O percentual depende da unidade consumidora, do perfil de consumo e das condições comerciais e de disponibilidade vigentes. A oferta é validada individualmente no cadastro; a parceria não garante desconto automático.',
+      },
+      {
+        q: 'A conta continua chegando da distribuidora?',
+        a: 'Sim. A distribuidora continua responsável pelo fornecimento e pela rede. A contratação pode gerar cobrança da distribuidora e cobrança do serviço contratado, e o desconto não é isenção da conta.',
+      },
+      {
+        q: 'Quem faz o atendimento?',
+        a: 'O atendimento é feito por Vinícius Líbero Moreira, licenciado autorizado iGreen Energy (ID 197608), e o cadastro é concluído na plataforma oficial da iGreen.',
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`Energia mais econômica para ${partner.audienceLabel} de ${partner.displayName}`}
+  description={`Conheça a energia por assinatura e consulte se sua unidade consumidora pode obter economia sem instalar placas solares. Iniciativa para ${partner.audienceLabel} de ${partner.displayName}.`}
+  robots={partner.indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'}
+  breadcrumbs={[
+    { name: 'Início', href: '/' },
+    { name: 'Parcerias institucionais', href: '/parcerias-institucionais' },
+    { name: partner.displayName, href: `/parcerias-institucionais/${partner.slug}` },
+  ]}
+>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      {showLogo && (
+        <p style="margin-bottom:18px">
+          <img
+            src={`${base}${partner.logoAsset}`}
+            alt={partner.displayName}
+            height="48"
+            style="height:48px;width:auto"
+            loading="eager"
+          />
+        </p>
+      )}
+      <p class="kicker">Benefício para {partner.audienceLabel}</p>
+      <h1 class="hero__title">
+        Energia mais econômica para {partner.audienceLabel} de <em>{partner.displayName}</em>
+      </h1>
+      <p class="hero__sub">
+        Conheça a energia por assinatura e consulte se sua unidade consumidora pode obter
+        economia sem instalar placas solares.
+      </p>
+      {partner.endorsedCopy && <p class="lead" style="margin-top:12px">{partner.endorsedCopy}</p>}
+      <div class="hero__cta">
+        {hasValidRegistration ? (
+          <a
+            class="btn btn--primary"
+            href={partner.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >Acessar cadastro oficial da iGreen ↗</a>
+        ) : (
+          showContact && (
+            <a
+              class="btn btn--primary"
+              href={links.whatsappMembros}
+              target="_blank"
+              rel="noopener noreferrer"
+            >Tirar dúvidas pelo WhatsApp</a>
+          )
+        )}
+        {hasValidRegistration && showContact && (
+          <a
+            class="btn btn--ghost-light"
+            href={links.whatsappMembros}
+            target="_blank"
+            rel="noopener noreferrer"
+          >Tirar dúvidas pelo WhatsApp</a>
+        )}
+      </div>
+      <p class="inst-note" style="color:var(--ink-dark-2)">
+        {hasValidRegistration
+          ? 'O botão abre a plataforma oficial da iGreen em uma nova aba. O cadastro não é feito neste site.'
+          : 'O cadastro é feito na plataforma oficial da iGreen, com orientação do licenciado.'}
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Vantagens</p>
+        <h2 class="section__title">Por que avaliar a <em>energia por assinatura</em></h2>
+      </div>
+      <div class="grid grid--3">
+        <article class="card">
+          <div class="card__icon"><Icon name="money" /></div>
+          <h3>Economia potencial</h3>
+          <p>Possibilidade de reduzir a despesa mensal com energia, conforme elegibilidade e condições da oferta.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon"><Icon name="sun" /></div>
+          <h3>Sem instalação de placas</h3>
+          <p>Na modalidade de assinatura não é preciso instalar placas solares nem fazer obras no imóvel.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon"><Icon name="leaf" /></div>
+          <h3>Energia renovável</h3>
+          <p>Acesso a créditos de energia de fonte renovável via geração compartilhada.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker kicker--light">Como funciona</p>
+        <h2 class="section__title">Três passos para <em>verificar</em></h2>
+      </div>
+      <ol class="steps">
+        <li class="steps__item">
+          <span class="steps__num">1</span>
+          <h3>Acesse a plataforma ou o atendimento</h3>
+          <p>Use o cadastro oficial da iGreen ou fale com o licenciado pelo WhatsApp.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__num">2</span>
+          <h3>Verifique elegibilidade e condições</h3>
+          <p>As condições são analisadas para a sua unidade consumidora e a oferta disponível na sua região.</p>
+        </li>
+        <li class="steps__item">
+          <span class="steps__num">3</span>
+          <h3>Siga o procedimento oficial</h3>
+          <p>Se elegível, conclua a adesão pelos canais oficiais da iGreen, com acompanhamento do licenciado.</p>
+        </li>
+      </ol>
+      {partner.serviceAvailabilityNote && (
+        <p class="inst-note">{partner.serviceAvailabilityNote}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width:840px">
+      <Faq groups={consumerFaq} />
+      <p style="margin-top:18px">
+        <a class="sim-link" href={`${base}faq`}>Ver todas as perguntas frequentes →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker">Próximo passo</p>
+        <h2 class="section__title">Consulte a elegibilidade da sua <em>unidade consumidora</em></h2>
+        <p class="section__sub">
+          Condições sujeitas à análise. A simulação e a oferta dependem de elegibilidade,
+          consumo, disponibilidade e regras vigentes.
+        </p>
+      </div>
+      <div class="hero__cta">
+        {hasValidRegistration ? (
+          <a
+            class="btn btn--primary"
+            href={partner.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >Acessar cadastro oficial da iGreen ↗</a>
+        ) : (
+          showContact && (
+            <a
+              class="btn btn--primary"
+              href={links.whatsappMembros}
+              target="_blank"
+              rel="noopener noreferrer"
+            >Tirar dúvidas pelo WhatsApp</a>
+          )
+        )}
+        {hasValidRegistration && showContact && (
+          <a
+            class="btn btn--ghost-light"
+            href={links.whatsappMembros}
+            target="_blank"
+            rel="noopener noreferrer"
+          >Tirar dúvidas pelo WhatsApp</a>
+        )}
+      </div>
+      <div class="inst-contact">
+        <p><strong>{licensee.name}</strong> | {licensee.role} — ID {licensee.id}</p>
+        <p>
+          WhatsApp: <a href={links.whatsappMembros} target="_blank" rel="noopener noreferrer">{contact.phoneDisplay}</a>
+          &nbsp;·&nbsp;
+          E-mail: <a href={contact.email}>{contact.email}</a>
+        </p>
+        <p>
+          Este site é operado por um licenciado autorizado iGreen Energy e não é um canal
+          corporativo oficial da iGreen Energy. As condições da oferta são as vigentes na
+          plataforma oficial da iGreen.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

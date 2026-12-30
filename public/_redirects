@@ -1,0 +1,8 @@
+# Cloudflare Pages — redirecionamentos permanentes das URLs antigas para /outros-produtos
+# (o site antigo tinha /geracao-propria, /veiculos e /conectividade como páginas separadas)
+/geracao-propria /outros-produtos#geracao-propria 301
+/geracao-propria/ /outros-produtos#geracao-propria 301
+/veiculos /outros-produtos#conexao-seguros 301
+/veiculos/ /outros-produtos#conexao-seguros 301
+/conectividade /outros-produtos#conexao-telecom 301
+/conectividade/ /outros-produtos#conexao-telecom 301

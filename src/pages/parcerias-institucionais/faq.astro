@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Faq from '../../components/Faq.astro';
+import { links, parceriasRoutes, licensee } from '../../data/site';
+import { parceriasFaqGroups, parceriasFaqCount } from '../../data/parcerias';
+
+const title = 'Perguntas frequentes sobre parcerias institucionais | Economize na Conta';
+const description =
+  'Saiba como a instituição pode divulgar um benefício de economia em energia aos membros, como funciona o atendimento e quais condições precisam ser avaliadas antes da parceria.';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: parceriasFaqGroups.flatMap((group) =>
+    group.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  ),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pageSchema={faqSchema}
+  breadcrumbs={[
+    { name: 'Início', href: '/' },
+    { name: 'Parcerias institucionais', href: '/parcerias-institucionais' },
+    { name: 'Perguntas frequentes', href: '/parcerias-institucionais/faq' },
+  ]}
+>
+  <section class="hero hero--tight">
+    <div class="wrap hero__inner">
+      <p class="kicker">Parcerias institucionais</p>
+      <h1 class="hero__title">Perguntas frequentes sobre <em>parcerias institucionais</em></h1>
+      <p class="hero__sub">
+        Saiba como a instituição pode divulgar um benefício de economia em energia aos membros,
+        como funciona o atendimento e quais condições precisam ser avaliadas antes da parceria.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas">
+    <div class="wrap" style="max-width:840px">
+      <p class="inst-note" style="margin-top:0;margin-bottom:18px">
+        {parceriasFaqCount} perguntas organizadas em {parceriasFaqGroups.length} blocos:
+        benefício, operação, retorno financeiro e formalização.
+      </p>
+      <Faq groups={parceriasFaqGroups} />
+
+      <p style="margin-top:22px">
+        Dúvidas sobre o serviço em si, cadastro, cobranças e licenciados estão no
+        <a class="sim-link" href="/faq">FAQ geral do site</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="kicker">Ainda tem dúvida?</p>
+        <h2 class="section__title">Conversar sobre a <em>parceria</em></h2>
+        <p class="section__sub">
+          Uma conversa sem compromisso ajuda a entender a realidade da instituição e a definir
+          os próximos passos.
+        </p>
+      </div>
+      <div class="hero__cta">
+        <a
+          class="btn btn--primary"
+          href={links.whatsappInstitucional}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Conversar sobre a parceria</a>
+        <a class="btn btn--ghost-light" href={parceriasRoutes.simulador}>Fazer simulação coletiva</a>
+        <a class="btn btn--ghost-light" href={parceriasRoutes.landing}>Ver a proposta</a>
+      </div>
+      <p class="inst-note" style="color:var(--ink-dark-2)">
+        {licensee.name} — {licensee.role} (ID {licensee.id})
+      </p>
+    </div>
+  </section>
+</BaseLayout>
