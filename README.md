@@ -31,7 +31,15 @@ as âncoras correspondentes:
 | `/veiculos` | `/outros-produtos#conexao-seguros` |
 | `/conectividade` | `/outros-produtos#conexao-telecom` |
 
-> `astro preview` (local) não aplica `_redirects`; teste os 301 só depois do deploy na Cloudflare.
+O site é hospedado no **GitHub Pages**, que não lê `_redirects` (esse arquivo é do Cloudflare Pages e
+fica como reserva). Por isso cada URL antiga tem também uma **página estática de redirecionamento**
+(`meta refresh` + `canonical` + `noindex`) em `public/geracao-propria/index.html`,
+`public/veiculos/index.html` e `public/conectividade/index.html`. O Pages responde
+`/veiculos` → 301 → `/veiculos/` → a página → `/outros-produtos#conexao-seguros`.
+Ao mudar uma âncora, atualize as duas formas (`_redirects` **e** a página em `public/`).
+
+> `astro preview` (local) não aplica `_redirects` e, por causa de `trailingSlash: 'never'`, responde 404
+> em `/veiculos/`; a página de redirecionamento local funciona em `/veiculos` (sem barra).
 > Âncoras: `#geracao-propria`, `#conexao-solar`, `#conexao-placas`, `#conexao-seguros`,
 > `#conexao-telecom`, `#conexao-mob`.
 
