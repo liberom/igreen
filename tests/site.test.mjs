@@ -13,15 +13,21 @@ const valor = (nome) => {
   return m[1];
 };
 
-test('WhatsApp em E.164 com o nono dígito', () => {
+// Número do licenciado: (31) 7304-0623 — o WhatsApp resolve esse número SEM o nono dígito.
+const E164 = '55' + '31' + '7304' + '0623';
+const DISPLAY = '(31) 7304-0623';
+const TEL = '+' + E164;
+
+test('WhatsApp no formato E.164 usado pelo licenciado (sem o nono dígito)', () => {
   const numero = valor('CONTACT_WHATSAPP_E164');
-  assert.equal(numero, '5531973040623');
-  assert.match(numero, /^55\d{2}9\d{8}$/, 'precisa ser 55 + DDD + 9 + 8 dígitos');
+  assert.equal(numero, E164);
+  assert.match(numero, /^55\d{10}$/, 'precisa ser 55 + DDD + 8 dígitos');
+  assert.equal(numero.length, 12);
 });
 
 test('telefone de exibição e link tel: batem com o WhatsApp', () => {
-  assert.equal(valor('CONTACT_PHONE_DISPLAY'), '(31) 97304-0623');
-  assert.equal(valor('CONTACT_PHONE_TEL'), '+5531973040623');
+  assert.equal(valor('CONTACT_PHONE_DISPLAY'), DISPLAY);
+  assert.equal(valor('CONTACT_PHONE_TEL'), TEL);
   assert.doesNotMatch(valor('CONTACT_PHONE_TEL'), /\*/, 'placeholders mascarados não podem voltar');
 });
 
@@ -41,7 +47,7 @@ test('nenhum wa.me escrito à mão fora de src/data/site.ts', () => {
   assert.deepEqual(infratores, []);
 });
 
-test('nenhuma página usa o número sem o nono dígito', () => {
+test('nenhuma página usa a variante com o nono dígito', () => {
   const arquivos = [];
   const anda = (dir) => {
     for (const nome of readdirSync(dir)) {
@@ -52,6 +58,11 @@ test('nenhuma página usa o número sem o nono dígito', () => {
   };
   anda('src');
   anda('public');
-  const infratores = arquivos.filter((f) => readFileSync(f, 'utf8').includes('553173040623'));
+  // 55 + 31 + 9 + 7304 + 0623 (13 dígitos) e o antigo com DDD 21
+  const proibidos = ['55' + '31' + '9' + '7304' + '0623', '55' + '21' + '7304' + '0623'];
+  const infratores = arquivos.filter((f) => {
+    const texto = readFileSync(f, 'utf8');
+    return proibidos.some((p) => texto.includes(p));
+  });
   assert.deepEqual(infratores, []);
 });
