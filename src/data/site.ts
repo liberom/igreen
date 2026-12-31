@@ -39,16 +39,19 @@ export const CONTACT_PHONE_TEL = '+5531973040623';
 export const CONTACT_EMAIL = 'vinicius@economizenaconta.com.br';
 
 /**
- * Percent-encoding estrito (RFC 3986) para o parâmetro text=.
- * O encodeURIComponent deixa ! ' ( ) * literais no meio da URL; alguns clientes
- * de WhatsApp (e pré-visualizadores de link) quebram o texto nesses caracteres.
- * Espaço já sai como %20 (nunca "+", que seria lido como sinal de mais).
+ * Percent-encoding para o parâmetro text=.
+ * Codifica o que é obrigatório (espaço → %20, acentos/UTF-8, & # ? = + % e afins),
+ * mas deixa literais os sinais que não quebram a query e que alguns clientes de
+ * WhatsApp exibem sem decodificar: , ! ( ) ' * : @ $ ;
+ * Assim "Olá, Vinícius!" sai como "Ol%C3%A1,%20Vin%C3%ADcius!" (sem %2C nem %21).
  */
+const WA_SAFE = new Set([',', '!', '(', ')', "'", '*', ':', '@', '$', ';']);
+
 export function encodeWhatsAppText(message: string): string {
-  return encodeURIComponent(message).replace(
-    /[!'()*]/g,
-    (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
-  );
+  return encodeURIComponent(message).replace(/%[0-9A-F]{2}/g, (seq) => {
+    const ch = String.fromCharCode(parseInt(seq.slice(1), 16));
+    return WA_SAFE.has(ch) ? ch : seq;
+  });
 }
 
 /** Monta um link wa.me com mensagem pré-preenchida. */

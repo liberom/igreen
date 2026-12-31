@@ -78,11 +78,20 @@ test('a exibição textual do número tem o nono dígito', () => {
   assert.match(valor('CONTACT_PHONE_DISPLAY'), /\(31\) 9\d{4}-\d{4}/);
 });
 
-test('encodeWhatsAppText: espaço vira %20 e caracteres especiais são escapados', () => {
+test('encodeWhatsAppText: espaço vira %20 e pontuação comum fica literal', () => {
   const enc = encodeWhatsAppText('Olá, Vinícius! (teste) 100%');
-  assert.equal(enc, 'Ol%C3%A1%2C%20Vin%C3%ADcius%21%20%28teste%29%20100%25');
-  assert.doesNotMatch(enc, /[ !'()*]/);
+  assert.equal(enc, 'Ol%C3%A1,%20Vin%C3%ADcius!%20(teste)%20100%25');
+  assert.ok(!enc.includes('%2C'), 'vírgula não pode virar %2C');
+  assert.ok(!enc.includes('%21'), 'exclamação não pode virar %21');
+  assert.doesNotMatch(enc, / /, 'espaço cru não pode existir');
+  assert.ok(enc.includes('%20'), 'espaço deve ser %20');
   assert.equal(decodeURIComponent(enc), 'Olá, Vinícius! (teste) 100%');
+});
+
+test('encodeWhatsAppText: & # ? = + quebrariam a query e continuam escapados', () => {
+  const enc = encodeWhatsAppText('a&b #c ?d =e +f');
+  assert.equal(enc, 'a%26b%20%23c%20%3Fd%20%3De%20%2Bf');
+  assert.equal(decodeURIComponent(enc), 'a&b #c ?d =e +f');
 });
 
 test('todos os links de WhatsApp codificam o texto corretamente', () => {
@@ -90,8 +99,12 @@ test('todos os links de WhatsApp codificam o texto corretamente', () => {
     const url = whatsappUrl(msg);
     assert.ok(url.startsWith('https://wa.me/553173040623?text='), chave);
     const query = url.slice(url.indexOf('?text=') + '?text='.length);
-    assert.doesNotMatch(query, /[ !'()*]/, `${chave}: caractere não escapado`);
+    assert.ok(!query.includes(' '), `${chave}: espaço cru`);
     assert.ok(!query.includes('+'), `${chave}: espaço virou "+" em vez de %20`);
+    assert.ok(!query.includes('%2C'), `${chave}: vírgula codificada como %2C`);
+    assert.ok(!query.includes('%21'), `${chave}: exclamação codificada como %21`);
+    assert.ok(!query.includes('%28') && !query.includes('%29'), `${chave}: parêntese codificado`);
+    if (msg.includes(',')) assert.ok(query.includes(','), `${chave}: vírgula literal sumiu`);
     assert.equal(decodeURIComponent(query), msg, `${chave}: texto decodificado difere`);
   }
 });
@@ -99,11 +112,13 @@ test('todos os links de WhatsApp codificam o texto corretamente', () => {
 test('todos os links wa.me de `links` vêm do encoder (nada escrito à mão)', () => {
   for (const [chave, url] of Object.entries(links)) {
     if (!url.includes('wa.me/')) continue;
-    const query = url.includes('?text=') ? url.slice(url.indexOf('?text=') + 7) : '';
-    assert.doesNotMatch(url, /[ ]/, chave);
-    assert.doesNotMatch(query, /[ !'()*]/, chave);
-    assert.ok(!query.includes('+'), chave);
+    assert.ok(!url.includes(' '), chave);
     assert.match(url, /^https:\/\/wa\.me\/553173040623(\?text=.+)?$/, chave);
-    if (query) assert.ok(decodeURIComponent(query).length > 0, chave);
+    if (url.includes('?text=')) {
+      const query = url.slice(url.indexOf('?text=') + 7);
+      assert.ok(!query.includes('+'), chave);
+      assert.ok(!query.includes('%2C'), chave);
+      assert.ok(decodeURIComponent(query).length > 0, chave);
+    }
   }
 });
