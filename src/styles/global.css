@@ -1316,6 +1316,71 @@ button {
   box-shadow: 0 0 0 4px var(--brand-soft);
 }
 
+/* ---------- select (período projetado, categoria) — mesma caixa dos inputs ---------- */
+
+.simulator__field select {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 52px 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background-color: var(--paper-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2300a84f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 14px 9px;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.simulator__field select::-ms-expand {
+  display: none;
+}
+
+.simulator__field select:hover {
+  border-color: var(--brand);
+}
+
+.simulator--dark .simulator__field select {
+  background-color: rgba(4, 11, 22, 0.6);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2300e676' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border-color: var(--line-dark);
+  color: var(--ink-dark);
+}
+
+.simulator__field select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.simulator__field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* as opções herdam a cor do tema (o menu nativo abre no sistema) */
+.simulator__field select option {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.simulator--dark .simulator__field select option {
+  background: var(--surface-dark);
+  color: var(--ink-dark);
+}
+
+.simulator__inputwrap--noprefix select {
+  padding-left: 16px;
+}
+
 .simulator__presets {
   display: flex;
   flex-wrap: wrap;
