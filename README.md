@@ -85,7 +85,8 @@ Tudo fica em `src/data/site.ts`:
 - `CONTACT_WHATSAPP_E164 = '553173040623'` (formato do `wa.me`, sem `+`)
 - `CONTACT_PHONE_DISPLAY = '(31) 97304-0623'` e `CONTACT_PHONE_TEL = '+5531973040623'`
 - `CONTACT_EMAIL = 'vinicius@economizenaconta.com.br'`
-- `whatsappUrl(message?)` e `mailtoUrl(subject?)` montam URLs com `encodeURIComponent`
+- `whatsappUrl(message?)` monta o link com `encodeWhatsAppText()` (percent-encoding estrito:
+  espaço = `%20`, e `! ' ( ) *` também escapados); `mailtoUrl(subject?)` usa `encodeURIComponent`
 - `whatsappMessages.*` guarda uma mensagem por contexto (geral, consultor, solar, placas,
   elegibilidade, institucional, simulador institucional, membros, privacidade, pós-interesse)
 

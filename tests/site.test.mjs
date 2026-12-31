@@ -3,8 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-// src/data/site.ts usa import.meta.env.BASE_URL, que não existe no node puro;
-// por isso as invariantes de contato são conferidas lendo o arquivo-fonte.
+import {
+  encodeWhatsAppText,
+  whatsappUrl,
+  whatsappMessages,
+  links,
+} from '../src/data/site.ts';
+
+// Lê o fonte para conferir as constantes de contato (site.ts é importável no node
+// porque `base` usa import.meta.env?.BASE_URL com fallback).
 const siteTs = readFileSync('src/data/site.ts', 'utf8');
 
 const valor = (nome) => {
@@ -69,4 +76,34 @@ test('nenhuma página/link usa wa.me com o nono dígito (ou com DDD 21)', () => 
 
 test('a exibição textual do número tem o nono dígito', () => {
   assert.match(valor('CONTACT_PHONE_DISPLAY'), /\(31\) 9\d{4}-\d{4}/);
+});
+
+test('encodeWhatsAppText: espaço vira %20 e caracteres especiais são escapados', () => {
+  const enc = encodeWhatsAppText('Olá, Vinícius! (teste) 100%');
+  assert.equal(enc, 'Ol%C3%A1%2C%20Vin%C3%ADcius%21%20%28teste%29%20100%25');
+  assert.doesNotMatch(enc, /[ !'()*]/);
+  assert.equal(decodeURIComponent(enc), 'Olá, Vinícius! (teste) 100%');
+});
+
+test('todos os links de WhatsApp codificam o texto corretamente', () => {
+  for (const [chave, msg] of Object.entries(whatsappMessages)) {
+    const url = whatsappUrl(msg);
+    assert.ok(url.startsWith('https://wa.me/553173040623?text='), chave);
+    const query = url.slice(url.indexOf('?text=') + '?text='.length);
+    assert.doesNotMatch(query, /[ !'()*]/, `${chave}: caractere não escapado`);
+    assert.ok(!query.includes('+'), `${chave}: espaço virou "+" em vez de %20`);
+    assert.equal(decodeURIComponent(query), msg, `${chave}: texto decodificado difere`);
+  }
+});
+
+test('todos os links wa.me de `links` vêm do encoder (nada escrito à mão)', () => {
+  for (const [chave, url] of Object.entries(links)) {
+    if (!url.includes('wa.me/')) continue;
+    const query = url.includes('?text=') ? url.slice(url.indexOf('?text=') + 7) : '';
+    assert.doesNotMatch(url, /[ ]/, chave);
+    assert.doesNotMatch(query, /[ !'()*]/, chave);
+    assert.ok(!query.includes('+'), chave);
+    assert.match(url, /^https:\/\/wa\.me\/553173040623(\?text=.+)?$/, chave);
+    if (query) assert.ok(decodeURIComponent(query).length > 0, chave);
+  }
 });

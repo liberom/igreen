@@ -4,7 +4,7 @@ export interface NavLink {
 }
 
 /** Base URL for deployment (set via astro.config.mjs `base: '/'`) */
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const base = (import.meta.env?.BASE_URL ?? '/').replace(/\/?$/, '/');
 
 export const navLinks: NavLink[] = [
   { href: `${base}`, label: 'Início' },
@@ -38,10 +38,23 @@ export const CONTACT_PHONE_TEL = '+5531973040623';
 /** E-mail público do licenciado */
 export const CONTACT_EMAIL = 'vinicius@economizenaconta.com.br';
 
-/** Monta um link wa.me com mensagem pré-preenchida (encodeURIComponent). */
+/**
+ * Percent-encoding estrito (RFC 3986) para o parâmetro text=.
+ * O encodeURIComponent deixa ! ' ( ) * literais no meio da URL; alguns clientes
+ * de WhatsApp (e pré-visualizadores de link) quebram o texto nesses caracteres.
+ * Espaço já sai como %20 (nunca "+", que seria lido como sinal de mais).
+ */
+export function encodeWhatsAppText(message: string): string {
+  return encodeURIComponent(message).replace(
+    /[!'()*]/g,
+    (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+}
+
+/** Monta um link wa.me com mensagem pré-preenchida. */
 export function whatsappUrl(message?: string): string {
   return message
-    ? `https://wa.me/${CONTACT_WHATSAPP_E164}?text=${encodeURIComponent(message)}`
+    ? `https://wa.me/${CONTACT_WHATSAPP_E164}?text=${encodeWhatsAppText(message)}`
     : `https://wa.me/${CONTACT_WHATSAPP_E164}`;
 }
 
