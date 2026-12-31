@@ -47,7 +47,7 @@ A iGreen Energy atua no acesso a soluções de energia e recebeu investimento da
 ## Contato
 
 Vinícius Líbero Moreira | Licenciado Autorizado iGreen Energy — ID 197608  
-WhatsApp: (31) 7304-0623 — https://wa.me/553173040623  
+WhatsApp: (31) 97304-0623 — https://wa.me/553173040623  
 E-mail: vinicius@economizenaconta.com.br
 
 Este site é operado por um licenciado autorizado iGreen Energy e não é um canal corporativo oficial da iGreen Energy.

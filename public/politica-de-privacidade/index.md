@@ -61,7 +61,7 @@ A hospedagem utiliza HTTPS. Medidas como minimização de dados, controle de ace
 
 Titulares podem exercer direitos de acesso, correção, anonimização, bloqueio, eliminação, portabilidade, informação sobre compartilhamento e revogação de consentimento, quando aplicável. O canal atual é o WhatsApp abaixo; um canal por e-mail será implementado posteriormente.
 
-WhatsApp: (31) 7304-0623 — https://wa.me/553173040623. A iGreen também publica política de privacidade em igreenenergy.com.br.
+WhatsApp: (31) 97304-0623 — https://wa.me/553173040623. A iGreen também publica política de privacidade em igreenenergy.com.br.
 
 ## Qualificação e limitações
 

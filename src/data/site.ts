@@ -32,9 +32,9 @@ export const company = {
 /** Número de WhatsApp em formato E.164 sem "+", como exige o wa.me */
 export const CONTACT_WHATSAPP_E164 = '553173040623';
 /** Telefone para exibição textual */
-export const CONTACT_PHONE_DISPLAY = '(31) 7304-0623';
+export const CONTACT_PHONE_DISPLAY = '(31) 97304-0623';
 /** Telefone para links tel: */
-export const CONTACT_PHONE_TEL = '+553173040623';
+export const CONTACT_PHONE_TEL = '+5531973040623';
 /** E-mail público do licenciado */
 export const CONTACT_EMAIL = 'vinicius@economizenaconta.com.br';
 

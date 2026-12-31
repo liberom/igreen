@@ -13,19 +13,20 @@ const valor = (nome) => {
   return m[1];
 };
 
-// Número do licenciado: (31) 7304-0623 — o WhatsApp resolve esse número SEM o nono dígito.
-const E164 = '55' + '31' + '7304' + '0623';
-const DISPLAY = '(31) 7304-0623';
-const TEL = '+' + E164;
+// Telefone do licenciado: (31) 97304-0623 (com o nono dígito).
+// REGRA: exibição e links tel: usam o número com o 9; só o link wa.me usa sem o 9.
+const E164_WA = '55' + '31' + '7304' + '0623';
+const E164_COM9 = '55' + '31' + '9' + '7304' + '0623';
+const DISPLAY = '(31) 9' + '7304-0623';
+const TEL = '+' + E164_COM9;
 
-test('WhatsApp no formato E.164 usado pelo licenciado (sem o nono dígito)', () => {
+test('link wa.me usa o número SEM o nono dígito (é o que o WhatsApp resolve)', () => {
   const numero = valor('CONTACT_WHATSAPP_E164');
-  assert.equal(numero, E164);
+  assert.equal(numero, E164_WA);
   assert.match(numero, /^55\d{10}$/, 'precisa ser 55 + DDD + 8 dígitos');
-  assert.equal(numero.length, 12);
 });
 
-test('telefone de exibição e link tel: batem com o WhatsApp', () => {
+test('telefone exibido e link tel: usam o número COM o nono dígito', () => {
   assert.equal(valor('CONTACT_PHONE_DISPLAY'), DISPLAY);
   assert.equal(valor('CONTACT_PHONE_TEL'), TEL);
   assert.doesNotMatch(valor('CONTACT_PHONE_TEL'), /\*/, 'placeholders mascarados não podem voltar');
@@ -47,7 +48,7 @@ test('nenhum wa.me escrito à mão fora de src/data/site.ts', () => {
   assert.deepEqual(infratores, []);
 });
 
-test('nenhuma página usa a variante com o nono dígito', () => {
+test('nenhuma página/link usa wa.me com o nono dígito (ou com DDD 21)', () => {
   const arquivos = [];
   const anda = (dir) => {
     for (const nome of readdirSync(dir)) {
@@ -58,11 +59,14 @@ test('nenhuma página usa a variante com o nono dígito', () => {
   };
   anda('src');
   anda('public');
-  // 55 + 31 + 9 + 7304 + 0623 (13 dígitos) e o antigo com DDD 21
-  const proibidos = ['55' + '31' + '9' + '7304' + '0623', '55' + '21' + '7304' + '0623'];
+  const proibidos = [`wa.me/${E164_COM9}`, `wa.me/55${'21'}7304${'0623'}`];
   const infratores = arquivos.filter((f) => {
     const texto = readFileSync(f, 'utf8');
     return proibidos.some((p) => texto.includes(p));
   });
   assert.deepEqual(infratores, []);
+});
+
+test('a exibição textual do número tem o nono dígito', () => {
+  assert.match(valor('CONTACT_PHONE_DISPLAY'), /\(31\) 9\d{4}-\d{4}/);
 });

@@ -47,5 +47,5 @@ O cálculo é feito no navegador, sem envio dos valores para nenhum cadastro. A 
 ## Contato
 
 Vinícius Líbero Moreira | Licenciado Autorizado iGreen Energy — ID 197608  
-WhatsApp: (31) 7304-0623 — https://wa.me/553173040623  
+WhatsApp: (31) 97304-0623 — https://wa.me/553173040623  
 E-mail: vinicius@economizenaconta.com.br
